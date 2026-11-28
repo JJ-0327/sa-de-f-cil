@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Saúde+ Fácil · Acompanhamento na Atenção Primária</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF4F5; --surface:#FFFFFF; --surface-2:#E3EEF0; --ink:#0B1F24; --muted:#3F5A61; --line:#C5D6DA;
+  --pri:#0B6E79; --pri-ink:#FFFFFF; --pri-soft:#D4ECEF;
+  --green:#1C7A35; --green-soft:#DDF2E2; --yellow:#8A5A00; --yellow-soft:#FFF0C2; --yellow-bar:#E8A400;
+  --red:#B3261E; --red-soft:#FBE1DF; --red-ink:#FFFFFF;
+  --c-pa:#C2410C; --c-gli:#7C3AED; --c-tb:#0B6E79; --c-han:#B45309; --c-med:#1D4ED8; --c-ubs:#15803D; --c-cui:#BE185D;
+  --shadow:0 1px 2px rgba(11,31,36,.08), 0 10px 26px -16px rgba(11,31,36,.4);
+  --font:"Atkinson Hyperlegible", "Segoe UI", Verdana, system-ui, sans-serif;
+  --fs:20px;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]):not([data-theme="contrast"]){
+    --bg:#0A1417; --surface:#122329; --surface-2:#183039; --ink:#ECF5F6; --muted:#A9C2C7; --line:#2A464E;
+    --pri:#5CCAD6; --pri-ink:#062024; --pri-soft:#123B42;
+    --green:#5BD27E; --green-soft:#103722; --yellow:#FFD166; --yellow-soft:#3B2E0C; --yellow-bar:#FFC23D;
+    --red:#FF8A80; --red-soft:#43191A; --red-ink:#2A0606;
+    --c-pa:#FB923C; --c-gli:#B794F6; --c-tb:#5CCAD6; --c-han:#F6B05C; --c-med:#7AA7FF; --c-ubs:#5BD27E; --c-cui:#F472B6;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 12px 30px -16px rgba(0,0,0,.85);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0A1417; --surface:#122329; --surface-2:#183039; --ink:#ECF5F6; --muted:#A9C2C7; --line:#2A464E;
+  --pri:#5CCAD6; --pri-ink:#062024; --pri-soft:#123B42;
+  --green:#5BD27E; --green-soft:#103722; --yellow:#FFD166; --yellow-soft:#3B2E0C; --yellow-bar:#FFC23D;
+  --red:#FF8A80; --red-soft:#43191A; --red-ink:#2A0606;
+  --c-pa:#FB923C; --c-gli:#B794F6; --c-tb:#5CCAD6; --c-han:#F6B05C; --c-med:#7AA7FF; --c-ubs:#5BD27E; --c-cui:#F472B6;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 12px 30px -16px rgba(0,0,0,.85);
+  color-scheme:dark;
+}
+:root[data-theme="contrast"]{
+  --bg:#000000; --surface:#000000; --surface-2:#1A1A1A; --ink:#FFFFFF; --muted:#FFFFFF; --line:#FFFFFF;
+  --pri:#FFE500; --pri-ink:#000000; --pri-soft:#262200;
+  --green:#4CFF7A; --green-soft:#002B0E; --yellow:#FFE500; --yellow-soft:#2B2600; --yellow-bar:#FFE500;
+  --red:#FF5C5C; --red-soft:#330000; --red-ink:#000000;
+  --c-pa:#FFE500; --c-gli:#FFE500; --c-tb:#FFE500; --c-han:#FFE500; --c-med:#FFE500; --c-ubs:#FFE500; --c-cui:#FFE500;
+  --shadow:none;
+  color-scheme:dark;
+}
+:root[data-fs="1"]{--fs:23px} :root[data-fs="2"]{--fs:26px}
+*,*::before,*::after{box-sizing:inherit}
+html{height:100%;font-size:var(--fs);scroll-padding-top:calc(env(safe-area-inset-top,0px) + 90px)}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:1rem;line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0 0 .4em;line-height:1.15}
+h2{font-size:1.6rem}
+h3{font-size:1.15rem}
+p{margin:0 0 .8em}
+a{color:var(--pri)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:4px solid var(--pri);outline-offset:3px;border-radius:8px}
+:root[data-theme="contrast"] .card,:root[data-theme="contrast"] .tile{border-width:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.shell{max-width:760px;margin:0 auto;padding:0 16px}
+
+/* Topo */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:40;background:var(--surface)}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--surface);border-bottom:1px solid var(--line)}
+.top-row{display:flex;align-items:center;gap:8px;min-height:72px}
+.back{display:none;width:52px;height:52px;border-radius:14px;border:2px solid var(--line);background:var(--surface);color:var(--ink);place-items:center;flex-shrink:0}
+.back svg{width:26px;height:26px}
+body.inner .back{display:grid}
+.title-wrap{flex:1;min-width:0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.25rem;color:var(--ink);text-decoration:none}
+.logo-mark{width:40px;height:40px;border-radius:12px;background:var(--pri);color:var(--pri-ink);display:grid;place-items:center;font-size:1.5rem;font-weight:700;line-height:1;flex-shrink:0}
+#viewTitle{font-weight:700;font-size:1.2rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:none}
+body.inner .logo{display:none} body.inner #viewTitle{display:block}
+.tool{min-width:52px;height:52px;border-radius:14px;border:2px solid var(--line);background:var(--surface);color:var(--ink);display:flex;align-items:center;justify-content:center;gap:6px;padding:0 10px;font-weight:700;flex-shrink:0}
+.tool svg{width:24px;height:24px}
+.tool[aria-pressed="true"]{background:var(--pri);color:var(--pri-ink);border-color:var(--pri)}
+@media (max-width:480px){.tool .lbl{display:none}.top-row{gap:6px}.tool{min-width:48px;height:48px;padding:0 8px}.back{width:48px;height:48px}}
+
+main{padding:20px 0 calc(120px + env(safe-area-inset-bottom,0px))}
+.view{display:none}.view.active{display:block}
+.lead{color:var(--muted);font-size:1.02rem}
+
+/* Barra inferior */
+nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav.bottom .shell{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding-top:8px;padding-bottom:8px}
+nav.bottom a{display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:var(--muted);font-weight:700;font-size:.8rem;padding:8px 4px;border-radius:14px;min-height:64px;justify-content:center}
+nav.bottom a svg{width:28px;height:28px}
+nav.bottom a[aria-current="page"]{color:var(--pri);background:var(--pri-soft)}
+nav.bottom a.sos{background:var(--red);color:var(--red-ink)}
+:root[data-theme="contrast"] nav.bottom a.sos{color:#000}
+
+/* Cartões e botões */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow);margin-bottom:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:12px 22px;border-radius:16px;border:0;background:var(--pri);color:var(--pri-ink);font-weight:700;font-size:1rem;text-decoration:none;line-height:1.2;text-align:center}
+.btn svg{width:24px;height:24px;flex-shrink:0}
+.btn.block{display:flex;width:100%}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn.red{background:var(--red);color:var(--red-ink)}
+.btn.green{background:var(--green);color:#fff}
+:root[data-theme="dark"] .btn.green,:root[data-theme="contrast"] .btn.green{color:#000}
+.btn.small{min-height:46px;padding:8px 14px;font-size:.9rem;border-radius:12px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row > .btn{flex:1 1 200px}
+
+/* Início */
+.sos-banner{display:flex;align-items:center;gap:16px;background:var(--red);color:var(--red-ink);border-radius:22px;padding:18px 20px;text-decoration:none;margin-bottom:18px;box-shadow:var(--shadow)}
+.sos-banner svg{width:44px;height:44px;flex-shrink:0}
+.sos-banner b{display:block;font-size:1.3rem}
+.sos-banner span{font-size:.95rem}
+:root[data-theme="contrast"] .sos-banner{color:#000}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+.tile{display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-height:150px;padding:18px;border-radius:22px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--ink);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.tile .ic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c)}
+.tile .ic svg{width:32px;height:32px}
+.tile b{font-size:1.15rem;line-height:1.15}
+.tile small{display:block;color:var(--muted);font-size:.85rem;margin-top:2px}
+.tile .st{position:absolute;top:16px;right:16px;width:18px;height:18px;border-radius:50%}
+@media (max-width:360px){.tiles{grid-template-columns:1fr}}
+.today h3{margin-bottom:12px}
+.today-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.today-row:first-of-type{border-top:0}
+.today-row .k{flex:1}
+.today-row .k small{display:block;color:var(--muted);font-size:.85rem}
+
+/* Semáforo */
+.badge{display:inline-flex;align-items:center;gap:8px;font-weight:700;border-radius:999px;padding:6px 14px;font-size:.95rem}
+.badge::before{content:"";width:14px;height:14px;border-radius:50%;background:currentColor}
+.badge.green{background:var(--green-soft);color:var(--green)}
+.badge.yellow{background:var(--yellow-soft);color:var(--yellow)}
+.badge.red{background:var(--red-soft);color:var(--red)}
+.badge.none{background:var(--surface-2);color:var(--muted)}
+.dot{display:inline-block;width:16px;height:16px;border-radius:50%;flex-shrink:0}
+.dot.green{background:var(--green)}.dot.yellow{background:var(--yellow-bar)}.dot.red{background:var(--red)}.dot.none{background:var(--line)}
+.result{border-radius:20px;padding:20px;margin-bottom:16px;border:3px solid}
+.result.green{background:var(--green-soft);border-color:var(--green)}
+.result.yellow{background:var(--yellow-soft);border-color:var(--yellow-bar)}
+.result.red{background:var(--red-soft);border-color:var(--red)}
+.result .big{font-size:2.6rem;font-weight:700;line-height:1}
+.result .big small{font-size:1rem;color:var(--muted);margin-left:4px}
+.legend3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.legend3 div{border-radius:12px;padding:10px;font-size:.82rem;line-height:1.3}
+.legend3 b{display:block;font-size:.9rem}
+
+/* Formulários */
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+.field label,.field .lab{font-weight:700}
+.field .hint{font-size:.85rem;color:var(--muted)}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:520px){.grid-3{grid-template-columns:1fr 1fr}.grid-3 .field:last-child{grid-column:1/-1}}
+input[type=number],input[type=text],input[type=tel],input[type=time],input[type=date],select{width:100%;min-height:60px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);padding:10px 14px;font-size:1.15rem}
+input[type=number]{font-size:1.5rem;font-weight:700}
+input:focus,select:focus{outline:none;border-color:var(--pri);box-shadow:0 0 0 4px color-mix(in srgb,var(--pri) 25%,transparent)}
+.err{color:var(--red);font-weight:700;font-size:.9rem;min-height:1.2em}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:520px){.checks{grid-template-columns:1fr}}
+.check{display:flex;align-items:center;gap:12px;min-height:60px;padding:10px 14px;border:2px solid var(--line);border-radius:14px;background:var(--bg);cursor:pointer;font-weight:700;font-size:.95rem;line-height:1.25}
+.check input{width:28px;height:28px;accent-color:var(--pri);flex-shrink:0;margin:0}
+.check:has(input:checked){border-color:var(--pri);background:var(--pri-soft)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;background:var(--surface-2);border-radius:16px;padding:5px}
+.seg button{min-height:52px;border:0;border-radius:12px;background:transparent;color:var(--ink);font-weight:700;font-size:.95rem;padding:6px}
+.seg button[aria-pressed="true"]{background:var(--surface);box-shadow:0 1px 4px rgba(0,0,0,.18);color:var(--pri)}
+:root[data-theme="contrast"] .seg button[aria-pressed="true"]{background:var(--pri);color:#000}
+
+/* Gráficos e listas */
+.chart svg{width:100%;height:auto;display:block}
+.chart .lbl{font-family:var(--font);font-size:13px;fill:var(--muted)}
+.chart .vl{font-family:var(--font);font-size:13px;font-weight:700;fill:var(--ink)}
+.chart-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.9rem;color:var(--muted);margin-bottom:8px}
+.chart-legend i{display:inline-block;width:22px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.list li:first-child{border-top:0}
+.list .main{flex:1;min-width:0}
+.list .main b{display:block}
+.list .main small{color:var(--muted);font-size:.85rem;display:block}
+.icon-btn{width:48px;height:48px;border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;flex-shrink:0}
+.icon-btn svg{width:22px;height:22px}
+.insight{display:flex;gap:12px;padding:14px;border-radius:14px;background:var(--surface-2);margin-bottom:10px}
+.insight svg{width:26px;height:26px;flex-shrink:0;color:var(--pri)}
+.note{font-size:.88rem;color:var(--muted)}
+.empty{color:var(--muted);padding:8px 0}
+.why{background:var(--pri-soft);border-left:5px solid var(--pri);border-radius:0 14px 14px 0;padding:12px 16px;font-size:.95rem;margin-top:12px}
+.alert{border-radius:16px;padding:14px 16px;margin-bottom:14px;font-weight:700}
+.alert.red{background:var(--red-soft);color:var(--red);border:2px solid var(--red)}
+.alert.yellow{background:var(--yellow-soft);color:var(--ink);border:2px solid var(--yellow-bar)}
+.progress{height:18px;background:var(--surface-2);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.progress i{display:block;height:100%;background:var(--pri);border-radius:99px;transition:width .5s}
+.doses{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.doses button{min-height:60px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;font-size:.95rem}
+.doses button small{font-size:.7rem;font-weight:400;color:var(--muted)}
+.doses button.done{background:var(--green);border-color:var(--green);color:#fff}
+.doses button.done small{color:#fff}
+:root[data-theme="dark"] .doses button.done,:root[data-theme="contrast"] .doses button.done,:root[data-theme="dark"] .doses button.done small,:root[data-theme="contrast"] .doses button.done small{color:#000}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.week div{text-align:center;border-radius:12px;padding:8px 2px;background:var(--surface-2);font-size:.8rem;font-weight:700}
+.week div.ok{background:var(--green);color:#fff}
+.week div.miss{background:var(--red-soft);color:var(--red)}
+:root[data-theme="dark"] .week div.ok,:root[data-theme="contrast"] .week div.ok{color:#000}
+.week div.today{outline:3px solid var(--pri)}
+
+/* Mapa corporal */
+.body-wrap{display:grid;grid-template-columns:minmax(0,260px) 1fr;gap:20px;align-items:start}
+@media (max-width:600px){.body-wrap{grid-template-columns:1fr}}
+.body-svg{width:100%;max-width:260px;margin:0 auto;display:block;cursor:crosshair;touch-action:manipulation}
+.body-svg .silh{fill:var(--surface-2);stroke:var(--muted);stroke-width:2}
+.body-svg .spot{fill:var(--c-han);stroke:var(--surface);stroke-width:3}
+.body-svg .spot.sel{stroke:var(--ink);stroke-width:4}
+.body-svg text{font-family:var(--font);font-size:15px;font-weight:700;fill:#fff}
+
+/* Medicamentos */
+.med{display:flex;align-items:center;gap:12px;padding:14px;border:2px solid var(--line);border-radius:16px;margin-bottom:10px;background:var(--bg)}
+.med.taken{border-color:var(--green);background:var(--green-soft)}
+.med .tm{font-size:1.5rem;font-weight:700;min-width:3.2em}
+.med .main{flex:1;min-width:0}
+.med .main b{display:block}
+.med .main small{color:var(--muted)}
+.med .take{min-height:56px;min-width:120px}
+
+/* Unidades */
+.unit{border:2px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px;background:var(--surface)}
+.unit.first{border-color:var(--pri)}
+.unit .tp{display:inline-block;font-size:.8rem;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--surface-2);margin-bottom:6px}
+.unit h3{margin-bottom:4px}
+.unit .meta{color:var(--muted);font-size:.92rem;margin-bottom:10px}
+.unit .row .btn{flex:1 1 140px}
+
+/* Triagem */
+.q{display:flex;align-items:center;gap:12px;padding:14px;border:2px solid var(--line);border-radius:16px;margin-bottom:10px;background:var(--bg)}
+.q span{flex:1;font-weight:700;line-height:1.3}
+.q .yn{display:flex;gap:6px}
+.q .yn button{min-width:72px;min-height:52px;border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700}
+.q .yn button[aria-pressed="true"].y{background:var(--red);border-color:var(--red);color:var(--red-ink)}
+.q .yn button[aria-pressed="true"].n{background:var(--green);border-color:var(--green);color:#fff}
+:root[data-theme="dark"] .q .yn button[aria-pressed="true"].n,:root[data-theme="contrast"] .q .yn button[aria-pressed="true"]{color:#000}
+@media (max-width:520px){.q{flex-direction:column;align-items:stretch}.q .yn button{flex:1}}
+.call192{display:flex;align-items:center;justify-content:center;gap:14px;background:var(--red);color:var(--red-ink);text-decoration:none;font-weight:700;font-size:1.6rem;border-radius:22px;min-height:96px;margin:14px 0}
+.call192 svg{width:40px;height:40px}
+:root[data-theme="contrast"] .call192{color:#000}
+
+/* Tabelas */
+.table-scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted)}
+
+
+/* Busca por distância */
+.origin{display:flex;gap:12px;align-items:center;font-weight:700;font-size:1.05rem;padding:12px 14px;border-radius:14px;background:var(--surface-2);margin-bottom:14px}
+.origin svg{width:26px;height:26px;color:var(--pri);flex-shrink:0}
+.addr-row{display:flex;gap:8px}
+.addr-row input{flex:1;min-width:0}
+.addr-row .btn{flex-shrink:0}
+.seg.four{grid-auto-flow:row;grid-template-columns:repeat(4,1fr)}
+@media (max-width:520px){.seg.four{grid-template-columns:1fr 1fr}}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}
+.chip{display:inline-flex;align-items:center;gap:8px;border-radius:99px;padding:6px 12px;background:var(--surface-2);font-weight:700;font-size:.85rem}
+.chip i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.radar{width:100%;max-width:380px;display:block;margin:0 auto}
+.radar .ring{fill:none;stroke:var(--line);stroke-width:1.5;stroke-dasharray:4 6}
+.radar .axis{stroke:var(--line);stroke-width:1}
+.radar text{font-family:var(--font)}
+.radar .rl{font-size:12px;fill:var(--muted)}
+.radar .rn{font-size:14px;font-weight:700;fill:var(--muted)}
+.radar .rp{cursor:pointer}
+.radar .rp circle{stroke:var(--surface);stroke-width:3}
+.radar .rp text{font-size:12px;font-weight:700;fill:#fff}
+.radar .me{fill:var(--pri)}
+.radar .halo{fill:var(--pri);opacity:.16}
+.unit-head{display:flex;gap:12px;align-items:flex-start}
+.unit .num{width:36px;height:36px;border-radius:50%;color:#fff;display:grid;place-items:center;font-weight:700;flex-shrink:0;margin-top:2px}
+:root[data-theme="contrast"] .unit .num,:root[data-theme="contrast"] .radar .rp text{color:#000;fill:#000}
+.dist{margin:8px 0 4px;line-height:1.35}
+.dist b{font-size:1.3rem}
+.src{border-radius:14px;padding:12px 14px;margin-bottom:12px;font-size:.92rem}
+.src.osm{background:var(--green-soft)}
+.src.demo{background:var(--yellow-soft);border:2px solid var(--yellow-bar)}
+.spinner{display:inline-block;width:22px;height:22px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--pri);animation:spin 1s linear infinite;vertical-align:middle;margin-right:8px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.toast{position:fixed;left:50%;bottom:calc(110px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(30px);opacity:0;pointer-events:none;background:var(--ink);color:var(--bg);padding:14px 20px;border-radius:16px;font-weight:700;z-index:60;transition:.25s;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+  <symbol id="i-back" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-8-4.7-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6.3-8 11-8 11z"/><path d="M6 12h3l1.5-2.5 2 5 1.5-2.5h4"/></g></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/><path d="M12 11v6M9 14h6"/></g></symbol>
+  <symbol id="i-lung" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v8M12 11c-1 1-2.5 1.5-3 1.5M12 11c1 1 2.5 1.5 3 1.5"/><path d="M8.5 6C5 7 3 12 3 17c0 2 1.5 3 3 3s3-1 3-3V7.5M15.5 6C19 7 21 12 21 17c0 2-1.5 3-3 3s-3-1-3-3V7.5"/></g></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12M11 11V4.5a1.5 1.5 0 0 1 3 0V12M14 11.5V6a1.5 1.5 0 0 1 3 0v7c0 4-2.5 8-7 8-3 0-4.5-1.8-6-4.5L2.6 14a1.5 1.5 0 0 1 2.4-1.8L8 15"/><circle cx="13" cy="16" r="1.4" fill="currentColor"/></g></symbol>
+  <symbol id="i-pill" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8.5" width="18" height="7" rx="3.5" transform="rotate(-45 12 12)"/><path d="M8.5 8.5l7 7"/></g></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><path d="M12 7v5M9.5 9.5h5"/></g></symbol>
+  <symbol id="i-sos" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4.5M12 17.5h.01"/></g></symbol>
+  <symbol id="i-people" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.3-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><circle cx="17.5" cy="9" r="2.6"/><path d="M16.5 14.3c2.6.1 4.5 1.8 5 4.7"/></g></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M3.5 11L12 3.5l8.5 7.5V20a1 1 0 0 1-1 1H15v-6H9v6H4.5a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-speak" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5v14l-4.5-4.5H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></g></symbol>
+  <symbol id="i-text" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19L8 6l5 13M4.8 14.5h6.4M15 19l3-8 3 8M15.9 16.5h4.2"/></g></symbol>
+  <symbol id="i-contrast" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></g></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></g></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></g></symbol>
+  <symbol id="i-walk" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4.5" r="1.8"/><path d="M9 21l2.5-6.5L14 17v4M8 11l3-4 3.5 2 2 3M11.5 14.5L11 9"/></g></symbol>
+  <symbol id="i-bus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="3.5" width="15" height="14" rx="2.5"/><path d="M4.5 11h15M8 17.5V20M16 17.5V20"/><circle cx="8.5" cy="14.3" r=".6" fill="currentColor"/><circle cx="15.5" cy="14.3" r=".6" fill="currentColor"/></g></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M4 19.5l1.3-3.8A8 8 0 1 1 8.4 18.8z"/></symbol>
+</defs>
+</svg>
+
+<header class="top">
+  <div class="shell top-row">
+    <button class="back" id="backBtn" type="button" aria-label="Voltar para o início"><svg><use href="#i-back"/></svg></button>
+    <div class="title-wrap">
+      <a class="logo" href="#inicio" aria-label="Saúde+ Fácil, início"><span class="logo-mark" aria-hidden="true">+</span>Saúde+ Fácil</a>
+      <div id="viewTitle" aria-hidden="true"></div>
+    </div>
+    <button class="tool" id="speakBtn" type="button" aria-pressed="false" aria-label="Ouvir esta tela em voz alta"><svg><use href="#i-speak"/></svg><span class="lbl">Ouvir</span></button>
+    <button class="tool" id="fsBtn" type="button" aria-label="Aumentar o tamanho das letras"><svg><use href="#i-text"/></svg><span class="lbl" id="fsLbl">A</span></button>
+    <button class="tool" id="themeBtn" type="button" aria-label="Trocar o tema de cores"><svg><use href="#i-contrast"/></svg><span class="lbl" id="themeLbl">Tema</span></button>
+  </div>
+</header>
+
+<main class="shell" id="main">
+
+<!-- ================= INÍCIO ================= -->
+<section class="view" id="v-inicio" data-title="Início">
+  <h2 id="hello" style="font-size:1.5rem">Olá! Como você está hoje?</h2>
+  <a class="sos-banner" href="#emergencia">
+    <svg><use href="#i-sos"/></svg>
+    <div><b>Estou passando mal</b><span>Responda 3 perguntas e veja para onde ir</span></div>
+  </a>
+  <div class="tiles">
+    <a class="tile" href="#pressao" style="--c:var(--c-pa)"><span class="st" id="stPA"></span><span class="ic"><svg><use href="#i-heart"/></svg></span><div><b>Pressão arterial</b><small>Hipertensão</small></div></a>
+    <a class="tile" href="#glicemia" style="--c:var(--c-gli)"><span class="st" id="stGLI"></span><span class="ic"><svg><use href="#i-drop"/></svg></span><div><b>Glicemia</b><small>Diabetes</small></div></a>
+    <a class="tile" href="#remedios" style="--c:var(--c-med)"><span class="ic"><svg><use href="#i-pill"/></svg></span><div><b>Meus remédios</b><small id="medTileTxt">Lembretes do dia</small></div></a>
+    <a class="tile" href="#ubs" style="--c:var(--c-ubs)"><span class="ic"><svg><use href="#i-pin"/></svg></span><div><b>Perto de mim</b><small>UBS, UPA e hospitais</small></div></a>
+    <a class="tile" href="#tuberculose" style="--c:var(--c-tb)"><span class="ic"><svg><use href="#i-lung"/></svg></span><div><b>Tuberculose</b><small>Sintomas e tratamento</small></div></a>
+    <a class="tile" href="#hanseniase" style="--c:var(--c-han)"><span class="ic"><svg><use href="#i-hand"/></svg></span><div><b>Hanseníase</b><small>Manchas e doses</small></div></a>
+    <a class="tile" href="#cuidador" style="--c:var(--c-cui)"><span class="ic"><svg><use href="#i-people"/></svg></span><div><b>Meu cuidador</b><small>Familiar ou profissional</small></div></a>
+    <a class="tile" href="#sobre" style="--c:var(--muted)"><span class="ic"><svg><use href="#i-info"/></svg></span><div><b>Sobre o app</b><small>Projeto e ajustes</small></div></a>
+  </div>
+  <div class="card today">
+    <h3>Resumo de hoje</h3>
+    <div id="todayBox"></div>
+  </div>
+</section>
+
+<!-- ================= PRESSÃO ================= -->
+<section class="view" id="v-pressao" data-title="Pressão arterial">
+  <h2>Pressão arterial</h2>
+  <p class="lead">Meça sentado, após 5 minutos de descanso, com o braço apoiado na altura do coração.</p>
+  <div class="card">
+    <form id="paForm" novalidate>
+      <div class="grid-3">
+        <div class="field"><label for="paS">Máxima</label><input type="number" id="paS" inputmode="numeric" placeholder="120"><span class="hint">sistólica</span></div>
+        <div class="field"><label for="paD">Mínima</label><input type="number" id="paD" inputmode="numeric" placeholder="80"><span class="hint">diastólica</span></div>
+        <div class="field"><label for="paP">Pulso</label><input type="number" id="paP" inputmode="numeric" placeholder="72"><span class="hint">batimentos/min</span></div>
+      </div>
+      <div class="err" id="paErr"></div>
+      <div class="field">
+        <span class="lab">Algo aconteceu hoje? <span class="note">(marque se for o caso)</span></span>
+        <div class="checks">
+          <label class="check"><input type="checkbox" value="sal">Comi com muito sal</label>
+          <label class="check"><input type="checkbox" value="esqueceu">Esqueci o remédio</label>
+          <label class="check"><input type="checkbox" value="estresse">Fiquei estressado(a)</label>
+          <label class="check"><input type="checkbox" value="sedent">Não me exercitei</label>
+        </div>
+      </div>
+      <button class="btn block" type="submit"><svg><use href="#i-check"/></svg>Salvar medida</button>
+    </form>
+  </div>
+  <div id="paResult"></div>
+  <div class="card">
+    <h3>Como ler as cores</h3>
+    <div class="legend3">
+      <div style="background:var(--green-soft)"><b style="color:var(--green)">Verde</b>Abaixo de 140 por 90</div>
+      <div style="background:var(--yellow-soft)"><b style="color:var(--yellow)">Amarelo</b>140–159 / 90–99, ou abaixo de 90 por 60</div>
+      <div style="background:var(--red-soft)"><b style="color:var(--red)">Vermelho</b>160 por 100 ou mais</div>
+    </div>
+    <p class="note" style="margin:10px 0 0">Faixas baseadas nas Diretrizes Brasileiras de Hipertensão Arterial (2020). Sua equipe de saúde pode definir uma meta diferente para você.</p>
+  </div>
+  <div class="card">
+    <h3>Suas últimas medidas</h3>
+    <div class="chart-legend"><span><i style="background:var(--c-pa)"></i>Máxima</span><span><i style="background:var(--c-med)"></i>Mínima</span></div>
+    <div class="chart" id="paChart"></div>
+  </div>
+  <div class="card">
+    <h3>O que pode estar influenciando</h3>
+    <div id="paFactors"></div>
+  </div>
+  <div class="card">
+    <h3>Histórico</h3>
+    <ul class="list" id="paList"></ul>
+  </div>
+</section>
+
+<!-- ================= GLICEMIA ================= -->
+<section class="view" id="v-glicemia" data-title="Glicemia">
+  <h2>Glicemia</h2>
+  <p class="lead">Registre a leitura do aparelho (glicosímetro) e o remédio que você tomou.</p>
+  <div class="card">
+    <form id="gliForm" novalidate>
+      <div class="field">
+        <span class="lab">Quando você mediu?</span>
+        <div class="seg" id="gliMoment" role="group" aria-label="Momento da medida">
+          <button type="button" data-v="jejum" aria-pressed="true">Em jejum</button>
+          <button type="button" data-v="pos" aria-pressed="false">Após comer</button>
+          <button type="button" data-v="outro" aria-pressed="false">Outro</button>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label for="gliV">Glicemia</label><input type="number" id="gliV" inputmode="numeric" placeholder="110"><span class="hint">mg/dL</span></div>
+        <div class="field"><label for="gliMed">Remédio tomado</label>
+          <select id="gliMed"><option value="">Nenhum</option><option value="oral">Comprimido</option><option value="insulina">Insulina</option></select>
+        </div>
+      </div>
+      <div class="field" id="insField" hidden><label for="gliIns">Unidades de insulina</label><input type="number" id="gliIns" inputmode="numeric" placeholder="10"></div>
+      <div class="err" id="gliErr"></div>
+      <div class="field">
+        <span class="lab">Algo aconteceu? <span class="note">(marque se for o caso)</span></span>
+        <div class="checks">
+          <label class="check"><input type="checkbox" value="doce">Comi doce, pão ou refrigerante</label>
+          <label class="check"><input type="checkbox" value="jejumlongo">Fiquei muitas horas sem comer</label>
+          <label class="check"><input type="checkbox" value="peso">Meu peso mudou muito</label>
+          <label class="check"><input type="checkbox" value="esqueceu">Esqueci o remédio</label>
+        </div>
+      </div>
+      <button class="btn block" type="submit"><svg><use href="#i-check"/></svg>Salvar leitura</button>
+    </form>
+  </div>
+  <div id="gliResult"></div>
+  <div class="card">
+    <h3>Como ler as cores</h3>
+    <div class="legend3">
+      <div style="background:var(--green-soft)"><b style="color:var(--green)">Verde</b>Jejum 70–130; após comer 70–180</div>
+      <div style="background:var(--yellow-soft)"><b style="color:var(--yellow)">Amarelo</b>Jejum 131–250; após comer 181–250</div>
+      <div style="background:var(--red-soft)"><b style="color:var(--red)">Vermelho</b>Abaixo de 70 ou acima de 250</div>
+    </div>
+    <p class="note" style="margin:10px 0 0">Metas gerais da Sociedade Brasileira de Diabetes para adultos com diabetes. Idosos e outras situações podem ter metas próprias, definidas pela equipe de saúde.</p>
+  </div>
+  <div class="card">
+    <h3>Suas últimas leituras</h3>
+    <div class="chart" id="gliChart"></div>
+  </div>
+  <div class="card">
+    <h3>O que pode estar influenciando</h3>
+    <div id="gliFactors"></div>
+  </div>
+  <div class="card">
+    <h3>Histórico</h3>
+    <ul class="list" id="gliList"></ul>
+  </div>
+</section>
+
+<!-- ================= TUBERCULOSE ================= -->
+<section class="view" id="v-tuberculose" data-title="Tuberculose">
+  <h2>Tuberculose</h2>
+  <div class="seg" id="tbMode" role="group" aria-label="Situação" style="margin-bottom:16px">
+    <button type="button" data-v="rastreio" aria-pressed="true">Tenho sintomas</button>
+    <button type="button" data-v="tratamento" aria-pressed="false">Estou em tratamento</button>
+  </div>
+
+  <div id="tbRastreio">
+    <div class="card">
+      <h3>Sintomas de hoje</h3>
+      <div class="checks" id="tbSint">
+        <label class="check"><input type="checkbox" value="tosse">Tosse</label>
+        <label class="check"><input type="checkbox" value="febre">Febre no fim da tarde</label>
+        <label class="check"><input type="checkbox" value="suor">Suor à noite</label>
+        <label class="check"><input type="checkbox" value="peso">Perdi peso sem querer</label>
+        <label class="check"><input type="checkbox" value="cansaco">Cansaço fora do normal</label>
+        <label class="check"><input type="checkbox" value="sangue">Tosse com sangue</label>
+      </div>
+      <div class="grid-2" style="margin-top:16px">
+        <div class="field"><label for="tbDias">Há quantos dias está tossindo?</label><input type="number" id="tbDias" inputmode="numeric" placeholder="0"></div>
+        <div></div>
+      </div>
+      <div class="field">
+        <span class="lab">Exposição</span>
+        <div class="checks" id="tbExp">
+          <label class="check"><input type="checkbox" value="fechado">Fico em lugar fechado e cheio (ônibus, trabalho)</label>
+          <label class="check"><input type="checkbox" value="contato">Convivo com alguém com tuberculose</label>
+        </div>
+      </div>
+      <button class="btn block" type="button" id="tbCheck"><svg><use href="#i-check"/></svg>Salvar e avaliar</button>
+    </div>
+    <div id="tbResult"></div>
+  </div>
+
+  <div id="tbTrat" hidden>
+    <div class="card">
+      <h3>Meu tratamento</h3>
+      <p class="note">O tratamento padrão dura 6 meses: 2 meses com quatro remédios (fase intensiva) e 4 meses com dois (fase de manutenção). Não pare antes do fim, mesmo se melhorar.</p>
+      <div class="field"><label for="tbIni">Data de início do tratamento</label><input type="date" id="tbIni"></div>
+      <div id="tbProg"></div>
+    </div>
+    <div class="card">
+      <h3>Dose de hoje</h3>
+      <p class="note" style="margin-bottom:12px">No tratamento supervisionado (TDO), um profissional acompanha a tomada. Marque como foi hoje.</p>
+      <div class="row">
+        <button class="btn green" type="button" data-tbdose="sup"><svg><use href="#i-check"/></svg>Tomei com a equipe</button>
+        <button class="btn" type="button" data-tbdose="casa"><svg><use href="#i-check"/></svg>Tomei em casa</button>
+      </div>
+      <h3 style="margin-top:20px">Últimos 7 dias</h3>
+      <div class="week" id="tbWeek"></div>
+      <p id="tbAdh" style="margin-top:12px;font-weight:700"></p>
+    </div>
+  </div>
+  <div class="why">A tuberculose tem cura e o tratamento é gratuito pelo SUS. Tosse por 3 semanas ou mais é o principal sinal de alerta: procure a UBS para fazer o exame de escarro.</div>
+</section>
+
+<!-- ================= HANSENÍASE ================= -->
+<section class="view" id="v-hanseniase" data-title="Hanseníase">
+  <h2>Hanseníase</h2>
+  <p class="lead">Marque no desenho onde há manchas com mudança de sensibilidade. Leve este registro à consulta.</p>
+  <div class="card">
+    <div class="seg" id="hanSide" role="group" aria-label="Lado do corpo" style="margin-bottom:14px">
+      <button type="button" data-v="frente" aria-pressed="true">Frente</button>
+      <button type="button" data-v="costas" aria-pressed="false">Costas</button>
+    </div>
+    <div class="body-wrap">
+      <svg class="body-svg" id="bodySvg" viewBox="0 0 200 420" role="img" aria-label="Desenho do corpo. Toque para marcar uma mancha.">
+        <g class="silh">
+          <circle cx="100" cy="42" r="30"/>
+          <rect x="88" y="70" width="24" height="16" rx="4"/>
+          <path d="M58 86h84a14 14 0 0 1 14 14v100a12 12 0 0 1-12 12H56a12 12 0 0 1-12-12V100a14 14 0 0 1 14-14z"/>
+          <path d="M44 96c-14 4-20 14-22 30l-8 92a9 9 0 0 0 18 2l10-82z"/>
+          <path d="M156 96c14 4 20 14 22 30l8 92a9 9 0 0 1-18 2l-10-82z"/>
+          <path d="M58 208h40l-4 186a12 12 0 0 1-24 0z"/>
+          <path d="M102 208h40l-12 186a12 12 0 0 1-24 0z"/>
+        </g>
+        <g id="spotLayer"></g>
+      </svg>
+      <div>
+        <div id="spotForm">
+          <p class="empty" id="spotHint">Toque no desenho para marcar uma mancha.</p>
+        </div>
+        <h3 style="margin-top:12px">Manchas registradas</h3>
+        <ul class="list" id="spotList"></ul>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Doses mensais (PQT)</h3>
+    <p class="note">A poliquimioterapia tem uma dose mensal supervisionada na UBS. São 6 doses na forma paucibacilar e 12 na multibacilar.</p>
+    <div class="seg" id="hanTipo" role="group" aria-label="Forma clínica" style="margin:10px 0 14px">
+      <button type="button" data-v="6" aria-pressed="true">6 doses (PB)</button>
+      <button type="button" data-v="12" aria-pressed="false">12 doses (MB)</button>
+    </div>
+    <div class="doses" id="hanDoses"></div>
+    <p id="hanDoseTxt" style="margin:12px 0 0;font-weight:700"></p>
+  </div>
+  <div class="card">
+    <h3>Contatos da casa</h3>
+    <p class="note">Quem mora com você deve ser examinado na UBS, mesmo sem sintomas.</p>
+    <div class="grid-2">
+      <div class="field"><label for="hanCt">Pessoas que moram com você</label><input type="number" id="hanCt" inputmode="numeric" min="0" placeholder="0"></div>
+      <div class="field"><label for="hanCe">Já examinadas</label><input type="number" id="hanCe" inputmode="numeric" min="0" placeholder="0"></div>
+    </div>
+    <div class="field"><label class="check"><input type="checkbox" id="hanEnd">Morei ou passei muito tempo em região com muitos casos</label></div>
+    <div id="hanCtTxt"></div>
+  </div>
+  <div class="why">A hanseníase tem cura, o tratamento é gratuito pelo SUS e, depois que ele começa, a pessoa deixa de transmitir a doença. Sinal de alerta: mancha onde o calor, a dor ou o toque são sentidos menos.</div>
+</section>
+
+<!-- ================= REMÉDIOS ================= -->
+<section class="view" id="v-remedios" data-title="Meus remédios">
+  <h2>Meus remédios de hoje</h2>
+  <p class="lead" id="medSub"></p>
+  <div id="medToday"></div>
+  <div class="card">
+    <h3>Adicionar remédio</h3>
+    <form id="medForm" novalidate>
+      <div class="field"><label for="medNome">Nome do remédio</label><input type="text" id="medNome" placeholder="Ex.: Losartana 50 mg" maxlength="40"></div>
+      <div class="grid-2">
+        <div class="field"><label for="medH1">Horário</label><input type="time" id="medH1" value="08:00"></div>
+        <div class="field"><label for="medH2">Segundo horário <span class="note">(opcional)</span></label><input type="time" id="medH2"></div>
+      </div>
+      <div class="err" id="medErr"></div>
+      <button class="btn block" type="submit"><svg><use href="#i-check"/></svg>Adicionar</button>
+    </form>
+  </div>
+  <div class="card">
+    <h3>Remédios cadastrados</h3>
+    <ul class="list" id="medList"></ul>
+  </div>
+</section>
+
+<!-- ================= UBS / PERTO DE MIM ================= -->
+<section class="view" id="v-ubs" data-title="Atendimento perto de mim">
+  <h2>Atendimento perto de mim</h2>
+  <p class="lead">Encontre UBS, UPA e hospitais ordenados pela distância até você.</p>
+  <div class="card">
+    <h3>Onde você está?</h3>
+    <div class="origin" id="originTxt"><svg><use href="#i-pin"/></svg><span>Localização ainda não informada</span></div>
+    <button class="btn block" type="button" id="locBtn"><svg><use href="#i-pin"/></svg>Usar a localização do celular (GPS)</button>
+    <div class="field" style="margin-top:16px"><label for="bairroSel">Ou escolha a região (cidade de São Paulo)</label>
+      <select id="bairroSel"><option value="">Selecione a região…</option></select></div>
+    <div class="field" style="margin-bottom:6px"><label for="addrIn">Ou digite um endereço</label>
+      <div class="addr-row"><input type="text" id="addrIn" placeholder="Rua, número e cidade" autocomplete="street-address"><button class="btn" type="button" id="addrBtn">Buscar</button></div></div>
+    <p class="note" id="locTxt" aria-live="polite" style="margin:8px 0 0"></p>
+  </div>
+  <div class="card">
+    <h3>O que você procura?</h3>
+    <div class="seg four" id="fType" role="group" aria-label="Tipo de unidade" style="margin-bottom:12px">
+      <button type="button" data-v="todos" aria-pressed="true">Todos</button>
+      <button type="button" data-v="UBS" aria-pressed="false">UBS</button>
+      <button type="button" data-v="UPA" aria-pressed="false">UPA / PS</button>
+      <button type="button" data-v="Hospital" aria-pressed="false">Hospital</button>
+    </div>
+    <span class="lab" style="font-weight:700">Até que distância?</span>
+    <div class="seg" id="fRad" role="group" aria-label="Distância máxima" style="margin-top:6px">
+      <button type="button" data-v="2" aria-pressed="false">2 km</button>
+      <button type="button" data-v="5" aria-pressed="true">5 km</button>
+      <button type="button" data-v="8" aria-pressed="false">8 km</button>
+    </div>
+  </div>
+  <div id="finderOut"></div>
+  <div class="row" style="margin-top:4px">
+    <a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/UBS+perto+de+mim">UBS no Google Maps</a>
+    <a class="btn ghost" target="_blank" rel="noopener" href="http://buscasaude.prefeitura.sp.gov.br/">Busca Saúde (Prefeitura de SP)</a>
+  </div>
+  <div class="why"><b>Como o app calcula:</b> a distância em linha reta é medida pela fórmula de Haversine, que considera a curvatura da Terra. Os tempos são estimados multiplicando essa distância por 1,3 (as ruas nunca são retas) e dividindo pela velocidade média: 4,5 km/h a pé e 25 km/h de carro na cidade. Na triagem, a busca é ponderada pela gravidade: casos leves vão para a UBS; graves, para UPA ou hospital com pronto-socorro.</div>
+</section>
+
+<!-- ================= EMERGÊNCIA ================= -->
+<section class="view" id="v-emergencia" data-title="Estou passando mal">
+  <h2>Estou passando mal</h2>
+  <a class="call192" href="tel:192"><svg><use href="#i-phone"/></svg>Ligar 192 · SAMU</a>
+  <p class="lead">Se não for uma emergência clara, responda para saber o melhor lugar para ir.</p>
+  <div id="triQs"></div>
+  <button class="btn block" type="button" id="triBtn">Ver para onde ir</button>
+  <div id="triResult" style="margin-top:16px"></div>
+</section>
+
+<!-- ================= CUIDADOR ================= -->
+<section class="view" id="v-cuidador" data-title="Meu cuidador">
+  <h2>Meu cuidador</h2>
+  <p class="lead">Cadastre um familiar ou profissional. Quando uma medida ficar no vermelho, o app prepara um aviso para essa pessoa.</p>
+  <div class="card">
+    <form id="cuiForm" novalidate>
+      <div class="field"><label for="cuiNome">Nome</label><input type="text" id="cuiNome" maxlength="40" placeholder="Ex.: Ana (filha)"></div>
+      <div class="field"><label for="cuiTel">Celular com DDD</label><input type="tel" id="cuiTel" inputmode="tel" placeholder="(11) 91234-5678"></div>
+      <div class="err" id="cuiErr"></div>
+      <button class="btn block" type="submit"><svg><use href="#i-check"/></svg>Salvar cuidador</button>
+    </form>
+  </div>
+  <div id="cuiCard"></div>
+  <div class="card">
+    <h3>Avisos gerados</h3>
+    <ul class="list" id="alertList"></ul>
+  </div>
+</section>
+
+<!-- ================= SOBRE ================= -->
+<section class="view" id="v-sobre" data-title="Sobre o app">
+  <h2>Sobre o Saúde+ Fácil</h2>
+  <div class="card">
+    <p>Plataforma para simplificar a rotina de quem precisa monitorar a saúde no dia a dia, conectando o cidadão à sua UBS territorial e direcionando casos graves para a emergência correta. Alinhada ao ODS 3: Saúde e Bem-Estar.</p>
+    <h3>Acessibilidade para o público 60+</h3>
+    <ul>
+      <li>Qualquer função principal a no máximo 3 toques do início</li>
+      <li>Letras grandes, com três tamanhos, e fonte Atkinson Hyperlegible, criada para pessoas com baixa visão</li>
+      <li>Botões com pelo menos 52 pixels de altura para evitar toques acidentais</li>
+      <li>Temas claro, escuro e alto contraste</li>
+      <li>Botão “Ouvir”, que lê a tela em voz alta</li>
+      <li>Vínculo com cuidador para avisos de risco</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Comparativo</h3>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Requisito</th><th>e-Saúde convencional</th><th>Saúde+ Fácil</th></tr></thead>
+        <tbody>
+          <tr><td><b>Interface idoso</b></td><td>Padrão sem adaptações</td><td>Tipografia legível, voz e botões grandes</td></tr>
+          <tr><td><b>Leitura de indicadores</b></td><td>Só armazena e exibe números</td><td>Relaciona o resultado com hábitos e possíveis causas</td></tr>
+          <tr><td><b>Alertas de risco</b></td><td>Avisos genéricos no aparelho</td><td>Aviso para familiares e cuidadores cadastrados</td></tr>
+          <tr><td><b>Rede de apoio</b></td><td>Lista fixa de postos</td><td>Rota por localização, ponderada pela gravidade</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Arquitetura planejada</h3>
+    <p>App mobile em React Native ou Flutter; back-end em Node.js ou Python (FastAPI) com PostgreSQL ou MySQL; mapas com Google Maps ou OpenStreetMap. Este protótipo web, em HTML, CSS e JavaScript, valida as telas e as regras antes do desenvolvimento nativo.</p>
+    <div class="why"><b>Por que prototipar na web primeiro:</b> é mais barato errar numa página do que num app publicado. As regras de cores, triagem e análise de fatores testadas aqui são as mesmas que irão para o back-end.</div>
+  </div>
+  <div class="card">
+    <h3>Equipe</h3>
+    <p style="margin:0">Paulo Henrique · Júlio Cesar · Arthur Santana</p>
+  </div>
+  <div class="card">
+    <h3>Dados deste aparelho</h3>
+    <p class="note">Neste protótipo, os registros ficam guardados apenas neste navegador.</p>
+    <div class="row">
+      <button class="btn ghost" type="button" id="demoBtn">Carregar dados de exemplo</button>
+      <button class="btn red" type="button" id="clearBtn"><svg><use href="#i-trash"/></svg>Apagar tudo</button>
+    </div>
+  </div>
+  <p class="note">Este aplicativo é uma ferramenta de acompanhamento e não substitui consulta com profissional de saúde.</p>
+</section>
+
+</main>
+
+<nav class="bottom" aria-label="Atalhos">
+  <div class="shell">
+    <a href="#inicio"><svg><use href="#i-home"/></svg>Início</a>
+    <a href="#remedios"><svg><use href="#i-pill"/></svg>Remédios</a>
+    <a href="#ubs"><svg><use href="#i-pin"/></svg>Perto de mim</a>
+    <a href="#emergencia" class="sos"><svg><use href="#i-sos"/></svg>Socorro</a>
+  </div>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+/* ========== utilidades ========== */
+var store = {
+  get:function(k,d){ try{ var v = localStorage.getItem('saudefacil_'+k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
+  set:function(k,v){ try{ localStorage.setItem('saudefacil_'+k, JSON.stringify(v)); }catch(e){} }
+};
+function $(s,r){ return (r||document).querySelector(s); }
+function $$(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
+function esc(s){ return String(s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function pad(n){ return String(n).padStart(2,'0'); }
+function isoDay(d){ d = d || new Date(); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+function dayAdd(s,n){ var p = s.split('-'), d = new Date(+p[0],+p[1]-1,+p[2]); d.setDate(d.getDate()+n); return isoDay(d); }
+function fmtDT(ts){ var d = new Date(ts); return pad(d.getDate())+'/'+pad(d.getMonth()+1)+' às '+pad(d.getHours())+':'+pad(d.getMinutes()); }
+function fmtD(s){ return s.split('-').reverse().join('/'); }
+function avg(a){ return a.length ? a.reduce(function(x,y){ return x+y; },0)/a.length : null; }
+function css(n){ return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+var toastT;
+function toast(m){ var t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(function(){ t.classList.remove('show'); },2800); }
+function num(id){ var v = $('#'+id).value.trim().replace(',','.'); return v === '' ? null : Number(v); }
+
+/* ========== preferências de acessibilidade ========== */
+var prefs = store.get('prefs', {theme:null, fs:0});
+var THEMES = ['light','dark','contrast'], THEME_LBL = {light:'Claro', dark:'Escuro', contrast:'Contraste'};
+function curTheme(){ return prefs.theme || (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); }
+function applyPrefs(){
+  if (prefs.theme) document.documentElement.setAttribute('data-theme', prefs.theme); else document.documentElement.removeAttribute('data-theme');
+  document.documentElement.setAttribute('data-fs', prefs.fs);
+  $('#themeLbl').textContent = THEME_LBL[curTheme()];
+  $('#fsLbl').textContent = ['A','A+','A++'][prefs.fs];
+  $('#fsBtn').setAttribute('aria-label','Tamanho das letras: '+['normal','grande','muito grande'][prefs.fs]+'. Toque para mudar.');
+  $('#themeBtn').setAttribute('aria-label','Tema atual: '+THEME_LBL[curTheme()]+'. Toque para trocar.');
+}
+$('#themeBtn').addEventListener('click',function(){ var i = THEMES.indexOf(curTheme()); prefs.theme = THEMES[(i+1)%3]; store.set('prefs',prefs); applyPrefs(); rerender(); toast('Tema '+THEME_LBL[prefs.theme].toLowerCase()); });
+$('#fsBtn').addEventListener('click',function(){ prefs.fs = (prefs.fs+1)%3; store.set('prefs',prefs); applyPrefs(); toast(['Letras normais','Letras grandes','Letras muito grandes'][prefs.fs]); });
+try{ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',function(){ applyPrefs(); rerender(); }); }catch(e){}
+applyPrefs();
+
+/* leitura em voz alta */
+var synth = window.speechSynthesis;
+function stopSpeak(){ if (synth){ synth.cancel(); } $('#speakBtn').setAttribute('aria-pressed','false'); }
+$('#speakBtn').addEventListener('click',function(){
+  if (!synth || !window.SpeechSynthesisUtterance){ toast('Este navegador não tem leitura em voz alta.'); return; }
+  if ($('#speakBtn').getAttribute('aria-pressed') === 'true'){ stopSpeak(); return; }
+  var v = $('.view.active'), clone = v.cloneNode(true);
+  $$('input,select,svg,.chart,button,[hidden]',clone).forEach(function(n){ n.remove(); });
+  var text = clone.textContent.replace(/\s+/g,' ').trim().slice(0,1800);
+  var u = new SpeechSynthesisUtterance(text); u.lang = 'pt-BR'; u.rate = 0.9;
+  var vs = synth.getVoices().filter(function(x){ return /pt(-|_)BR/i.test(x.lang); }); if (vs[0]) u.voice = vs[0];
+  u.onend = function(){ $('#speakBtn').setAttribute('aria-pressed','false'); };
+  synth.cancel(); synth.speak(u); $('#speakBtn').setAttribute('aria-pressed','true');
+});
+
+/* ========== dados ========== */
+var pa = store.get('pa',[]), gli = store.get('gli',[]), tb = store.get('tb',{mode:'rastreio', inicio:'', doses:{}, sint:[]}),
+    han = store.get('han',{spots:[], tipo:6, doses:[], ct:'', ce:'', end:false}), meds = store.get('meds',[]),
+    cui = store.get('cui',null), alerts = store.get('alerts',[]);
+function saveAll(){ store.set('pa',pa); store.set('gli',gli); store.set('tb',tb); store.set('han',han); store.set('meds',meds); store.set('cui',cui); store.set('alerts',alerts); }
+
+/* ========== rotas ========== */
+var VIEWS = ['inicio','pressao','glicemia','tuberculose','hanseniase','remedios','ubs','emergencia','cuidador','sobre'];
+var cur = 'inicio';
+function route(){
+  var h = location.hash.replace('#',''); if (VIEWS.indexOf(h) < 0) h = 'inicio';
+  cur = h; stopSpeak();
+  VIEWS.forEach(function(v){ $('#v-'+v).classList.toggle('active', v === h); });
+  document.body.classList.toggle('inner', h !== 'inicio');
+  $('#viewTitle').textContent = $('#v-'+h).dataset.title;
+  $$('nav.bottom a').forEach(function(a){ if (a.getAttribute('href') === '#'+h) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+  window.scrollTo(0,0);
+  rerender();
+}
+function rerender(){
+  ({inicio:renderHome, pressao:renderPA, glicemia:renderGLI, tuberculose:renderTB, hanseniase:renderHAN, remedios:renderMeds, ubs:renderUBS, emergencia:renderTri, cuidador:renderCui, sobre:function(){}})[cur]();
+}
+window.addEventListener('hashchange',route);
+$('#backBtn').addEventListener('click',function(){ location.hash = 'inicio'; });
+
+/* ========== classificações ========== */
+function paClass(s,d){
+  if (s >= 180 || d >= 110) return {c:'red', t:'Muito alta', crisis:true, msg:'Pressão muito alta. Se tiver dor no peito, falta de ar, dor de cabeça forte, visão turva ou fraqueza, ligue 192 agora. Sem sintomas, descanse 15 minutos, meça de novo e procure atendimento hoje.'};
+  if (s >= 160 || d >= 100) return {c:'red', t:'Alta', msg:'Pressão alta. Confira se tomou o remédio, meça de novo em 30 minutos e procure sua UBS nos próximos dias.'};
+  if (s < 90 || d < 60) return {c:'yellow', t:'Baixa', msg:'Pressão baixa. Sente-se, beba água e evite levantar rápido. Se tiver tontura forte ou desmaio, procure atendimento.'};
+  if (s >= 140 || d >= 90) return {c:'yellow', t:'Acima da meta', msg:'Um pouco acima da meta. Observe sal, remédio e descanso, e acompanhe nos próximos dias.'};
+  return {c:'green', t:'Dentro da meta', msg:'Pressão dentro da meta geral. Continue com o tratamento e os bons hábitos.'};
+}
+function gliClass(v,m){
+  if (v < 70) return {c:'red', t:'Hipoglicemia', hypo:true, msg:'Açúcar baixo. Coma ou beba algo com açúcar rápido (meio copo de suco ou refrigerante comum, ou 1 colher de sopa de açúcar) e meça de novo em 15 minutos. Se houver confusão ou sonolência, ligue 192.'};
+  if (v > 250) return {c:'red', t:'Muito alta', msg:'Glicemia muito alta. Beba água, confira o remédio e meça de novo. Se houver vômitos, muita sede, confusão ou respiração rápida, procure atendimento imediatamente.'};
+  var lim = m === 'jejum' ? 130 : 180;
+  if (v > lim) return {c:'yellow', t:'Acima da meta', msg:'Acima da meta. Observe o que comeu e se tomou o remédio no horário.'};
+  return {c:'green', t:'Dentro da meta', msg:'Glicemia dentro da meta geral. Continue assim.'};
+}
+var FACT_PA = {sal:'Comi com muito sal', esqueceu:'Esqueci o remédio', estresse:'Fiquei estressado(a)', sedent:'Não me exercitei'};
+var FACT_GLI = {doce:'Comi doce, pão ou refrigerante', jejumlongo:'Fiquei muitas horas sem comer', peso:'Meu peso mudou muito', esqueceu:'Esqueci o remédio'};
+var MOM = {jejum:'em jejum', pos:'após comer', outro:'outro momento'};
+
+/* alerta para cuidador */
+function raiseAlert(msg){
+  alerts.unshift({ts:Date.now(), msg:msg}); alerts = alerts.slice(0,30); store.set('alerts',alerts);
+}
+function waLink(msg){ if (!cui || !cui.tel) return null; var t = cui.tel.replace(/\D/g,''); if (t.length <= 11) t = '55'+t; return 'https://wa.me/'+t+'?text='+encodeURIComponent(msg); }
+function alertBlock(msg){
+  var link = waLink(msg);
+  return link ? '<a class="btn block" style="margin-top:12px;background:var(--c-cui);color:#fff" target="_blank" rel="noopener" href="'+link+'"><svg><use href="#i-chat"/></svg>Avisar '+esc(cui.nome)+' pelo WhatsApp</a>'
+              : '<a class="btn ghost block" style="margin-top:12px" href="#cuidador"><svg><use href="#i-people"/></svg>Cadastrar um cuidador para receber avisos</a>';
+}
+
+/* ========== gráfico de linhas ========== */
+function lineChart(el, series, labels, bands){
+  if (!labels.length){ el.innerHTML = '<p class="empty">Ainda não há medidas. Faça o primeiro registro acima.</p>'; return; }
+  var W = 640, H = 260, pl = 40, pr = 16, pt = 18, pb = 34;
+  var all = []; series.forEach(function(s){ all = all.concat(s.vals); }); bands.forEach(function(b){ all.push(b.y); });
+  var mn = Math.min.apply(null,all), mx = Math.max.apply(null,all), pad0 = (mx-mn)*.12 || 10; mn = Math.max(0, mn-pad0); mx = mx+pad0;
+  var n = labels.length, x = function(i){ return n === 1 ? (pl+W-pr)/2 : pl + i*(W-pl-pr)/(n-1); }, y = function(v){ return pt + (1-(v-mn)/(mx-mn))*(H-pt-pb); };
+  var s = '<svg viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg">';
+  bands.forEach(function(b){ s += '<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y(b.y)+'" y2="'+y(b.y)+'" stroke="'+b.color+'" stroke-width="2" stroke-dasharray="6 6"/><text class="lbl" x="'+(pl-6)+'" y="'+(y(b.y)+4)+'" text-anchor="end">'+b.y+'</text>'; });
+  series.forEach(function(sr){
+    var d = sr.vals.map(function(v,i){ return (i?'L':'M')+x(i)+' '+y(v); }).join(' ');
+    s += '<path d="'+d+'" fill="none" stroke="'+sr.color+'" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
+    sr.vals.forEach(function(v,i){ var cc = sr.dot ? sr.dot(i) : sr.color; s += '<circle cx="'+x(i)+'" cy="'+y(v)+'" r="7" fill="'+cc+'" stroke="'+css('--surface')+'" stroke-width="3"/>'; if (i === n-1) s += '<text class="vl" x="'+x(i)+'" y="'+(y(v)-13)+'" text-anchor="middle">'+v+'</text>'; });
+  });
+  labels.forEach(function(l,i){ if (n <= 7 || i % 2 === 0 || i === n-1) s += '<text class="lbl" x="'+x(i)+'" y="'+(H-10)+'" text-anchor="middle">'+l+'</text>'; });
+  el.innerHTML = s+'</svg>';
+}
+function colorOf(c){ return css(c === 'green' ? '--green' : c === 'yellow' ? '--yellow-bar' : '--red'); }
+
+/* análise de fatores */
+function factorAnalysis(recs, factors, metric, unit, name){
+  if (recs.length < 4) return '<p class="empty">Com pelo menos 4 registros, o app compara os dias em que você marcou um fator com os demais.</p>';
+  var out = [];
+  Object.keys(factors).forEach(function(f){
+    var w = recs.filter(function(r){ return r.f && r.f.indexOf(f) >= 0; }).map(metric), wo = recs.filter(function(r){ return !r.f || r.f.indexOf(f) < 0; }).map(metric);
+    if (w.length >= 2 && wo.length >= 2){
+      var a = Math.round(avg(w)), b = Math.round(avg(wo)), diff = a-b;
+      if (Math.abs(diff) >= 5) out.push({d:Math.abs(diff), h:'<div class="insight"><svg><use href="#i-bulb"/></svg><div>Nos dias em que você marcou <b>“'+factors[f]+'”</b>, '+name+' média foi <b>'+a+' '+unit+'</b>, contra '+b+' '+unit+' nos outros dias ('+(diff>0?'+':'')+diff+').</div></div>'});
+    }
+  });
+  if (!out.length) return '<p class="empty">Ainda não apareceu uma diferença clara entre os dias com e sem os fatores marcados.</p>';
+  out.sort(function(a,b){ return b.d-a.d; });
+  return out.map(function(o){ return o.h; }).join('')+'<p class="note" style="margin:6px 0 0">Isso mostra uma relação nos seus registros, não prova a causa. Converse com sua equipe de saúde sobre o que aparecer aqui.</p>';
+}
+function readChecks(form){ return $$('.checks input:checked',form).map(function(i){ return i.value; }); }
+
+/* ========== PRESSÃO ========== */
+$('#paForm').addEventListener('submit',function(e){
+  e.preventDefault(); var s = num('paS'), d = num('paD'), p = num('paP'), err = '';
+  if (s === null || d === null) err = 'Preencha a máxima e a mínima.';
+  else if (isNaN(s) || isNaN(d) || s < 50 || s > 300 || d < 30 || d > 200) err = 'Confira os números: máxima entre 50 e 300, mínima entre 30 e 200.';
+  else if (d >= s) err = 'A mínima precisa ser menor que a máxima.';
+  else if (p !== null && (isNaN(p) || p < 30 || p > 220)) err = 'O pulso deve ficar entre 30 e 220.';
+  $('#paErr').textContent = err; if (err) return;
+  var r = {ts:Date.now(), s:s, d:d, p:p, f:readChecks(this)}; pa.push(r); store.set('pa',pa);
+  var c = paClass(s,d);
+  if (c.c === 'red') raiseAlert('Pressão '+s+'/'+d+' ('+c.t.toLowerCase()+') em '+fmtDT(r.ts)+'.');
+  this.reset(); renderPA(true); toast('Medida salva');
+});
+function renderPA(showResult){
+  var last = pa[pa.length-1];
+  if (showResult && last){
+    var c = paClass(last.s,last.d), pulse = last.p && (last.p < 50 || last.p > 120) ? '<p style="margin:8px 0 0"><b>Pulso '+last.p+':</b> fora do habitual em repouso. Se tiver tontura, falta de ar ou palpitação, procure atendimento.</p>' : '';
+    $('#paResult').innerHTML = '<div class="result '+c.c+'" role="status"><span class="badge '+c.c+'">'+c.t+'</span><div class="big" style="margin:10px 0">'+last.s+'/'+last.d+'<small>mmHg</small></div><p style="margin:0">'+c.msg+'</p>'+pulse+
+      (c.crisis ? '<a class="btn red block" style="margin-top:12px" href="#emergencia"><svg><use href="#i-sos"/></svg>Fazer a triagem de emergência</a>' : '')+
+      (c.c === 'red' ? alertBlock('Saúde+ Fácil: pressão '+last.s+'/'+last.d+' ('+c.t.toLowerCase()+') em '+fmtDT(last.ts)+'. Por favor, entre em contato.') : '')+'</div>';
+    $('#paResult').scrollIntoView({behavior:'smooth', block:'start'});
+  } else if (!showResult) $('#paResult').innerHTML = '';
+  var rec = pa.slice(-10);
+  lineChart($('#paChart'), [
+    {vals:rec.map(function(r){ return r.s; }), color:css('--c-pa'), dot:function(i){ return colorOf(paClass(rec[i].s,rec[i].d).c); }},
+    {vals:rec.map(function(r){ return r.d; }), color:css('--c-med')}
+  ], rec.map(function(r){ var d = new Date(r.ts); return pad(d.getDate())+'/'+pad(d.getMonth()+1); }), [{y:140,color:css('--yellow-bar')},{y:90,color:css('--yellow-bar')}]);
+  $('#paFactors').innerHTML = factorAnalysis(pa.slice(-30), FACT_PA, function(r){ return r.s; }, 'mmHg', 'a pressão máxima');
+  $('#paList').innerHTML = pa.length ? pa.slice().reverse().slice(0,15).map(function(r){ var c = paClass(r.s,r.d), i = pa.indexOf(r);
+    return '<li><span class="dot '+c.c+'"></span><div class="main"><b>'+r.s+'/'+r.d+(r.p ? ' · pulso '+r.p : '')+'</b><small>'+fmtDT(r.ts)+' · '+c.t+(r.f && r.f.length ? ' · '+r.f.map(function(x){ return FACT_PA[x]; }).join(', ') : '')+'</small></div><button class="icon-btn" type="button" data-delpa="'+i+'" aria-label="Excluir medida '+r.s+' por '+r.d+'"><svg><use href="#i-trash"/></svg></button></li>'; }).join('') : '<li class="empty">Nenhuma medida ainda.</li>';
+}
+$('#paList').addEventListener('click',function(e){ var b = e.target.closest('[data-delpa]'); if (!b) return; if (!confirm('Excluir esta medida?')) return; pa.splice(+b.dataset.delpa,1); store.set('pa',pa); renderPA(); toast('Medida excluída'); });
+
+/* ========== GLICEMIA ========== */
+var gliMom = 'jejum';
+$$('#gliMoment button').forEach(function(b){ b.addEventListener('click',function(){ gliMom = b.dataset.v; $$('#gliMoment button').forEach(function(x){ x.setAttribute('aria-pressed', x === b); }); }); });
+$('#gliMed').addEventListener('change',function(){ $('#insField').hidden = this.value !== 'insulina'; });
+$('#gliForm').addEventListener('submit',function(e){
+  e.preventDefault(); var v = num('gliV'), med = $('#gliMed').value, ins = num('gliIns'), err = '';
+  if (v === null) err = 'Digite o valor da glicemia.';
+  else if (isNaN(v) || v < 20 || v > 600) err = 'Confira o valor: deve ficar entre 20 e 600 mg/dL.';
+  else if (med === 'insulina' && (ins === null || isNaN(ins) || ins <= 0 || ins > 150)) err = 'Informe as unidades de insulina (1 a 150).';
+  $('#gliErr').textContent = err; if (err) return;
+  var r = {ts:Date.now(), v:Math.round(v), m:gliMom, med:med, ins:med === 'insulina' ? ins : null, f:readChecks(this)}; gli.push(r); store.set('gli',gli);
+  var c = gliClass(r.v, r.m); if (c.c === 'red') raiseAlert('Glicemia '+r.v+' mg/dL ('+c.t.toLowerCase()+') em '+fmtDT(r.ts)+'.');
+  this.reset(); $('#insField').hidden = true; renderGLI(true); toast('Leitura salva');
+});
+function renderGLI(showResult){
+  var last = gli[gli.length-1];
+  if (showResult && last){
+    var c = gliClass(last.v,last.m);
+    $('#gliResult').innerHTML = '<div class="result '+c.c+'" role="status"><span class="badge '+c.c+'">'+c.t+'</span><div class="big" style="margin:10px 0">'+last.v+'<small>mg/dL '+MOM[last.m]+'</small></div><p style="margin:0">'+c.msg+'</p>'+
+      (c.c === 'red' ? alertBlock('Saúde+ Fácil: glicemia '+last.v+' mg/dL ('+c.t.toLowerCase()+') em '+fmtDT(last.ts)+'. Por favor, entre em contato.') : '')+'</div>';
+    $('#gliResult').scrollIntoView({behavior:'smooth', block:'start'});
+  } else if (!showResult) $('#gliResult').innerHTML = '';
+  var rec = gli.slice(-10);
+  lineChart($('#gliChart'), [{vals:rec.map(function(r){ return r.v; }), color:css('--c-gli'), dot:function(i){ return colorOf(gliClass(rec[i].v,rec[i].m).c); }}],
+    rec.map(function(r){ var d = new Date(r.ts); return pad(d.getDate())+'/'+pad(d.getMonth()+1); }), [{y:70,color:css('--red')},{y:180,color:css('--yellow-bar')}]);
+  $('#gliFactors').innerHTML = factorAnalysis(gli.slice(-30), FACT_GLI, function(r){ return r.v; }, 'mg/dL', 'a glicemia');
+  $('#gliList').innerHTML = gli.length ? gli.slice().reverse().slice(0,15).map(function(r){ var c = gliClass(r.v,r.m), i = gli.indexOf(r);
+    return '<li><span class="dot '+c.c+'"></span><div class="main"><b>'+r.v+' mg/dL · '+MOM[r.m]+'</b><small>'+fmtDT(r.ts)+(r.med ? ' · '+(r.med === 'insulina' ? r.ins+' UI de insulina' : 'comprimido') : '')+(r.f && r.f.length ? ' · '+r.f.map(function(x){ return FACT_GLI[x]; }).join(', ') : '')+'</small></div><button class="icon-btn" type="button" data-delgli="'+i+'" aria-label="Excluir leitura '+r.v+'"><svg><use href="#i-trash"/></svg></button></li>'; }).join('') : '<li class="empty">Nenhuma leitura ainda.</li>';
+}
+$('#gliList').addEventListener('click',function(e){ var b = e.target.closest('[data-delgli]'); if (!b) return; if (!confirm('Excluir esta leitura?')) return; gli.splice(+b.dataset.delgli,1); store.set('gli',gli); renderGLI(); toast('Leitura excluída'); });
+
+/* ========== TUBERCULOSE ========== */
+$$('#tbMode button').forEach(function(b){ b.addEventListener('click',function(){ tb.mode = b.dataset.v; store.set('tb',tb); renderTB(); }); });
+$('#tbCheck').addEventListener('click',function(){
+  var s = $$('#tbSint input:checked').map(function(i){ return i.value; }), ex = $$('#tbExp input:checked').map(function(i){ return i.value; }), dias = num('tbDias') || 0;
+  tb.sint = tb.sint.filter(function(x){ return x.d !== isoDay(); }); tb.sint.push({d:isoDay(), s:s, ex:ex, dias:dias}); store.set('tb',tb);
+  var lvl, msg;
+  if (s.indexOf('sangue') >= 0){ lvl = 'red'; msg = 'Tosse com sangue precisa de avaliação hoje. Se for em grande quantidade ou com falta de ar, ligue 192.'; }
+  else if (s.indexOf('tosse') >= 0 && dias >= 21){ lvl = 'red'; msg = 'Tosse há 3 semanas ou mais: você é considerado “sintomático respiratório”. Procure a UBS esta semana para fazer o exame de escarro. É gratuito.'; }
+  else if (s.length >= 2 || (s.length && ex.indexOf('contato') >= 0)){ lvl = 'yellow'; msg = 'Há sinais que merecem atenção'+(ex.indexOf('contato') >= 0 ? ', principalmente porque você convive com alguém com tuberculose' : '')+'. Continue registrando e procure a UBS se a tosse passar de 3 semanas ou piorar.'; }
+  else { lvl = 'green'; msg = s.length ? 'Sintoma isolado. Continue observando e registre amanhã.' : 'Nenhum sintoma hoje.'; }
+  if (lvl === 'red') raiseAlert('Tuberculose: '+msg.split('.')[0]+'.');
+  $('#tbResult').innerHTML = '<div class="result '+lvl+'" role="status"><span class="badge '+lvl+'">'+(lvl === 'red' ? 'Procure a UBS' : lvl === 'yellow' ? 'Atenção' : 'Tranquilo')+'</span><p style="margin:10px 0 0">'+msg+'</p>'+
+    (lvl === 'red' ? '<a class="btn block" style="margin-top:12px" href="#ubs"><svg><use href="#i-pin"/></svg>Ver minha UBS</a>' : '')+
+    (ex.indexOf('fechado') >= 0 ? '<p class="note" style="margin:10px 0 0">Em lugares fechados, abra janelas quando puder e cubra a boca ao tossir.</p>' : '')+'</div>';
+  toast('Sintomas salvos');
+});
+$('#tbIni').addEventListener('change',function(){ tb.inicio = this.value; store.set('tb',tb); renderTB(); });
+$$('[data-tbdose]').forEach(function(b){ b.addEventListener('click',function(){ tb.doses[isoDay()] = b.dataset.tbdose; store.set('tb',tb); renderTB(); toast('Dose de hoje registrada'); }); });
+function renderTB(){
+  $$('#tbMode button').forEach(function(x){ x.setAttribute('aria-pressed', x.dataset.v === tb.mode); });
+  $('#tbRastreio').hidden = tb.mode !== 'rastreio'; $('#tbTrat').hidden = tb.mode !== 'tratamento';
+  $('#tbIni').value = tb.inicio || ''; $('#tbIni').max = isoDay();
+  if (tb.inicio){
+    var p = tb.inicio.split('-'), ini = new Date(+p[0],+p[1]-1,+p[2]), dias = Math.floor((new Date() - ini)/864e5)+1, tot = 180, pct = Math.min(100, Math.max(0, dias/tot*100));
+    var fase = dias <= 60 ? 'Fase intensiva (2 primeiros meses)' : dias <= tot ? 'Fase de manutenção' : 'Período previsto concluído. Confirme a alta com a equipe.';
+    $('#tbProg').innerHTML = '<p style="font-weight:700;margin-bottom:8px">Dia '+Math.max(1,dias)+' de '+tot+' · '+fase+'</p><div class="progress"><i style="width:'+pct+'%"></i></div>';
+  } else $('#tbProg').innerHTML = '<p class="empty">Informe a data de início para ver o progresso.</p>';
+  var w = '', ok = 0, cnt = 0;
+  for (var i=6;i>=0;i--){ var d = dayAdd(isoDay(),-i), dd = new Date(d+'T12:00'), has = tb.doses[d], before = tb.inicio && d < tb.inicio;
+    if (!before){ cnt++; if (has) ok++; }
+    w += '<div class="'+(has ? 'ok' : (before || i === 0) ? '' : 'miss')+(i === 0 ? ' today' : '')+'">'+['D','S','T','Q','Q','S','S'][dd.getDay()]+'<br>'+dd.getDate()+'</div>'; }
+  $('#tbWeek').innerHTML = w;
+  $('#tbAdh').textContent = cnt ? 'Adesão nos últimos 7 dias: '+ok+' de '+cnt+' dias ('+Math.round(ok/cnt*100)+'%).' : '';
+}
+
+/* ========== HANSENÍASE ========== */
+var side = 'frente', selSpot = null, pending = null;
+$$('#hanSide button').forEach(function(b){ b.addEventListener('click',function(){ side = b.dataset.v; selSpot = null; pending = null; $$('#hanSide button').forEach(function(x){ x.setAttribute('aria-pressed', x === b); }); renderHAN(); }); });
+function regionOf(x,y){
+  if (y < 72) return 'Cabeça e rosto'; if (y < 88) return 'Pescoço';
+  if (x < 44) return side === 'frente' ? 'Braço direito' : 'Braço esquerdo';
+  if (x > 156) return side === 'frente' ? 'Braço esquerdo' : 'Braço direito';
+  if (y < 150) return side === 'frente' ? 'Peito' : 'Costas (alto)';
+  if (y < 210) return side === 'frente' ? 'Barriga' : 'Lombar';
+  if (y > 340) return x < 100 ? (side === 'frente' ? 'Perna direita (baixo)' : 'Perna esquerda (baixo)') : (side === 'frente' ? 'Perna esquerda (baixo)' : 'Perna direita (baixo)');
+  return x < 100 ? (side === 'frente' ? 'Coxa direita' : 'Coxa esquerda') : (side === 'frente' ? 'Coxa esquerda' : 'Coxa direita');
+}
+$('#bodySvg').addEventListener('click',function(e){
+  var pt = this.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+  var p = pt.matrixTransform(this.getScreenCTM().inverse());
+  var hit = e.target.closest('[data-spot]');
+  if (hit){ selSpot = +hit.dataset.spot; pending = null; renderHAN(); return; }
+  if (!e.target.closest('.silh')) return;
+  pending = {x:Math.round(p.x), y:Math.round(p.y), side:side, reg:regionOf(p.x,p.y)}; selSpot = null; renderHAN();
+});
+function renderSpotForm(){
+  if (!pending){ $('#spotForm').innerHTML = '<p class="empty">Toque no desenho para marcar uma mancha.</p>'; return; }
+  $('#spotForm').innerHTML = '<div class="card" style="box-shadow:none;margin:0"><h3>Nova mancha: '+pending.reg+'</h3><p class="note">O que mudou nesse lugar?</p>'+
+    '<div class="checks" id="sensChecks" style="grid-template-columns:1fr"><label class="check"><input type="checkbox" value="calor">Não sinto quente e frio</label><label class="check"><input type="checkbox" value="dor">Não sinto dor (picada leve)</label><label class="check"><input type="checkbox" value="tato">Não sinto o toque</label></div>'+
+    '<div class="row" style="margin-top:12px"><button class="btn" type="button" id="spotSave">Salvar mancha</button><button class="btn ghost" type="button" id="spotCancel">Cancelar</button></div></div>';
+  $('#spotSave').onclick = function(){ var s = $$('#sensChecks input:checked').map(function(i){ return i.value; }); pending.sens = s; pending.d = isoDay(); han.spots.push(pending); pending = null; store.set('han',han); renderHAN(); toast('Mancha registrada'); };
+  $('#spotCancel').onclick = function(){ pending = null; renderHAN(); };
+}
+var SENS = {calor:'quente/frio', dor:'dor', tato:'toque'};
+$$('#hanTipo button').forEach(function(b){ b.addEventListener('click',function(){ han.tipo = +b.dataset.v; store.set('han',han); renderHAN(); }); });
+$('#hanDoses').addEventListener('click',function(e){ var b = e.target.closest('button'); if (!b) return; var i = +b.dataset.i;
+  if (han.doses[i]){ if (!confirm('Desmarcar a dose '+(i+1)+'?')) return; han.doses[i] = null; } else { han.doses[i] = isoDay(); toast('Dose '+(i+1)+' registrada'); }
+  store.set('han',han); renderHAN(); });
+['hanCt','hanCe'].forEach(function(id){ $('#'+id).addEventListener('input',function(){ han.ct = $('#hanCt').value; han.ce = $('#hanCe').value; store.set('han',han); renderHanCt(); }); });
+$('#hanEnd').addEventListener('change',function(){ han.end = this.checked; store.set('han',han); renderHanCt(); });
+function renderHanCt(){
+  var t = parseInt(han.ct,10) || 0, ex = Math.min(t, parseInt(han.ce,10) || 0), out = '';
+  if (t > 0 && ex < t) out = '<div class="alert yellow">'+(t-ex)+' pessoa(s) da casa ainda precisa(m) ser examinada(s) na UBS.</div>';
+  else if (t > 0) out = '<div class="alert" style="background:var(--green-soft);color:var(--green)">Todos os contatos da casa foram examinados.</div>';
+  if (han.end) out += '<p class="note">Quem viveu em região com muitos casos deve contar isso à equipe na consulta.</p>';
+  $('#hanCtTxt').innerHTML = out;
+}
+function renderHAN(){
+  var lay = '';
+  han.spots.forEach(function(s,i){ if (s.side === side) lay += '<g data-spot="'+i+'" style="cursor:pointer"><circle class="spot'+(selSpot === i ? ' sel' : '')+'" cx="'+s.x+'" cy="'+s.y+'" r="13"/><text x="'+s.x+'" y="'+(s.y+5)+'" text-anchor="middle">'+(i+1)+'</text></g>'; });
+  if (pending && pending.side === side) lay += '<circle cx="'+pending.x+'" cy="'+pending.y+'" r="13" fill="none" stroke="'+css('--c-han')+'" stroke-width="4" stroke-dasharray="4 4"/>';
+  $('#spotLayer').innerHTML = lay;
+  renderSpotForm();
+  $('#spotList').innerHTML = han.spots.length ? han.spots.map(function(s,i){ return '<li'+(selSpot === i ? ' style="background:var(--surface-2);border-radius:12px;padding-left:8px"' : '')+'><span class="dot" style="background:var(--c-han);width:30px;height:30px;color:#fff;display:grid;place-items:center;font-weight:700;font-size:.85rem">'+(i+1)+'</span><div class="main"><b>'+s.reg+' ('+s.side+')</b><small>'+fmtD(s.d)+' · '+(s.sens && s.sens.length ? 'Sem sensibilidade a: '+s.sens.map(function(x){ return SENS[x]; }).join(', ') : 'Sensibilidade não informada')+'</small></div><button class="icon-btn" type="button" data-delspot="'+i+'" aria-label="Excluir mancha '+(i+1)+'"><svg><use href="#i-trash"/></svg></button></li>'; }).join('') : '<li class="empty">Nenhuma mancha registrada.</li>';
+  $$('#hanTipo button').forEach(function(x){ x.setAttribute('aria-pressed', +x.dataset.v === han.tipo); });
+  var h = ''; for (var i=0;i<han.tipo;i++){ var d = han.doses[i]; h += '<button type="button" data-i="'+i+'" class="'+(d ? 'done' : '')+'" aria-label="Dose '+(i+1)+(d ? ', tomada em '+fmtD(d) : ', pendente')+'">'+(i+1)+'<small>'+(d ? fmtD(d).slice(0,5) : 'mês')+'</small></button>'; }
+  $('#hanDoses').innerHTML = h;
+  var tk = han.doses.slice(0,han.tipo).filter(Boolean).length, lastD = han.doses.slice(0,han.tipo).filter(Boolean).sort().pop();
+  $('#hanDoseTxt').textContent = tk+' de '+han.tipo+' doses tomadas.'+(lastD && tk < han.tipo ? ' Próxima dose prevista por volta de '+fmtD(dayAdd(lastD,28))+'.' : tk === han.tipo ? ' Tratamento completo: confirme a alta com a equipe.' : '');
+  $('#hanCt').value = han.ct; $('#hanCe').value = han.ce; $('#hanEnd').checked = !!han.end; renderHanCt();
+}
+$('#spotList').addEventListener('click',function(e){ var b = e.target.closest('[data-delspot]'); if (!b) return; if (!confirm('Excluir esta mancha?')) return; han.spots.splice(+b.dataset.delspot,1); selSpot = null; store.set('han',han); renderHAN(); });
+
+/* ========== REMÉDIOS ========== */
+$('#medForm').addEventListener('submit',function(e){
+  e.preventDefault(); var n = $('#medNome').value.trim(), h1 = $('#medH1').value, h2 = $('#medH2').value;
+  if (!n){ $('#medErr').textContent = 'Digite o nome do remédio.'; return; }
+  if (!h1){ $('#medErr').textContent = 'Escolha pelo menos um horário.'; return; }
+  $('#medErr').textContent = '';
+  meds.push({id:Date.now(), nome:n, hs:[h1].concat(h2 && h2 !== h1 ? [h2] : []).sort(), taken:{}}); store.set('meds',meds);
+  this.reset(); $('#medH1').value = '08:00'; renderMeds(); toast(n+' adicionado');
+});
+function doseList(){ var out = []; meds.forEach(function(m){ m.hs.forEach(function(h){ out.push({m:m, h:h, k:isoDay()+'|'+h}); }); }); return out.sort(function(a,b){ return a.h < b.h ? -1 : 1; }); }
+function renderMeds(){
+  var ds = doseList(), now = pad(new Date().getHours())+':'+pad(new Date().getMinutes()), done = ds.filter(function(d){ return d.m.taken[d.k]; }).length;
+  $('#medSub').textContent = ds.length ? done+' de '+ds.length+' doses tomadas hoje.' : 'Cadastre seus remédios para receber os lembretes do dia.';
+  $('#medToday').innerHTML = ds.map(function(d){ var t = d.m.taken[d.k], late = !t && d.h < now;
+    return '<div class="med'+(t ? ' taken' : '')+'"><span class="tm">'+d.h+'</span><div class="main"><b>'+esc(d.m.nome)+'</b><small>'+(t ? 'Tomado às '+t : late ? 'Horário passou' : 'Ainda não chegou a hora')+'</small></div>'+
+      (t ? '<button class="btn ghost take" type="button" data-undo="'+d.m.id+'|'+d.h+'">Desfazer</button>' : '<button class="btn green take" type="button" data-take="'+d.m.id+'|'+d.h+'"><svg><use href="#i-check"/></svg>Tomei</button>')+'</div>'; }).join('');
+  $('#medList').innerHTML = meds.length ? meds.map(function(m,i){ return '<li><span class="dot" style="background:var(--c-med)"></span><div class="main"><b>'+esc(m.nome)+'</b><small>'+m.hs.join(' e ')+'</small></div><button class="icon-btn" type="button" data-delmed="'+i+'" aria-label="Excluir '+esc(m.nome)+'"><svg><use href="#i-trash"/></svg></button></li>'; }).join('') : '<li class="empty">Nenhum remédio cadastrado.</li>';
+}
+$('#medToday').addEventListener('click',function(e){
+  var b = e.target.closest('[data-take],[data-undo]'); if (!b) return;
+  var p = (b.dataset.take || b.dataset.undo).split('|'), m = meds.filter(function(x){ return String(x.id) === p[0]; })[0], k = isoDay()+'|'+p[1];
+  if (b.dataset.take){ var n = new Date(); m.taken[k] = pad(n.getHours())+':'+pad(n.getMinutes()); toast('Registrado: '+m.nome); } else delete m.taken[k];
+  store.set('meds',meds); renderMeds();
+});
+$('#medList').addEventListener('click',function(e){ var b = e.target.closest('[data-delmed]'); if (!b) return; if (!confirm('Excluir este remédio?')) return; meds.splice(+b.dataset.delmed,1); store.set('meds',meds); renderMeds(); });
+
+/* ========== LOCALIZAÇÃO E BUSCA POR DISTÂNCIA ========== */
+var REGIOES = [
+  {n:'Liberdade / Aclimação', lat:-23.5587, lng:-46.6355}, {n:'Centro (Sé / República)', lat:-23.5489, lng:-46.6388}, {n:'Bela Vista / Paulista', lat:-23.5614, lng:-46.6559},
+  {n:'Pinheiros', lat:-23.5672, lng:-46.6930}, {n:'Lapa', lat:-23.5255, lng:-46.7046}, {n:'Butantã', lat:-23.5717, lng:-46.7090},
+  {n:'Vila Mariana', lat:-23.5891, lng:-46.6346}, {n:'Ipiranga', lat:-23.5869, lng:-46.6095}, {n:'Jabaquara', lat:-23.6458, lng:-46.6413},
+  {n:'Santo Amaro', lat:-23.6542, lng:-46.7096}, {n:'Campo Limpo', lat:-23.6335, lng:-46.7604}, {n:'Capela do Socorro / Grajaú', lat:-23.7270, lng:-46.6960},
+  {n:'Mooca', lat:-23.5592, lng:-46.5990}, {n:'Tatuapé', lat:-23.5404, lng:-46.5762}, {n:'Penha', lat:-23.5265, lng:-46.5436},
+  {n:'Itaquera', lat:-23.5391, lng:-46.4566}, {n:'São Miguel Paulista', lat:-23.4981, lng:-46.4442}, {n:'Cidade Tiradentes', lat:-23.5822, lng:-46.4060},
+  {n:'Santana / Tucuruvi', lat:-23.4950, lng:-46.6260}, {n:'Freguesia do Ó / Brasilândia', lat:-23.4967, lng:-46.6970}, {n:'Pirituba', lat:-23.4880, lng:-46.7290},
+  {n:'Vila Maria / Vila Guilherme', lat:-23.5120, lng:-46.5880}, {n:'Sapopemba / Vila Prudente', lat:-23.5960, lng:-46.5590}
+];
+var TYPES = {UBS:{lbl:'UBS / posto de saúde', c:'--c-ubs'}, UPA:{lbl:'UPA / pronto-socorro', c:'--c-pa'}, Hospital:{lbl:'Hospital', c:'--red'}, CAPS:{lbl:'CAPS (saúde mental)', c:'--c-gli'}};
+var origin = store.get('origin', null);
+var oldLoc = store.get('loc', null); if (!origin && oldLoc) origin = {lat:oldLoc.lat, lng:oldLoc.lng, label:'Minha localização (GPS)'};
+var facCache = null, fType = 'todos', fRad = 5, finderTok = 0;
+
+function toRad(x){ return x*Math.PI/180; }
+function haversine(a,b){ var R = 6371, dLa = toRad(b.lat-a.lat), dLn = toRad(b.lng-a.lng), h = Math.pow(Math.sin(dLa/2),2) + Math.cos(toRad(a.lat))*Math.cos(toRad(b.lat))*Math.pow(Math.sin(dLn/2),2); return 2*R*Math.asin(Math.sqrt(h)); }
+function bearing(a,b){ var y = Math.sin(toRad(b.lng-a.lng))*Math.cos(toRad(b.lat)), x = Math.cos(toRad(a.lat))*Math.sin(toRad(b.lat)) - Math.sin(toRad(a.lat))*Math.cos(toRad(b.lat))*Math.cos(toRad(b.lng-a.lng)); return (Math.atan2(y,x)*180/Math.PI+360)%360; }
+var DIRS = ['ao norte','a nordeste','a leste','a sudeste','ao sul','a sudoeste','a oeste','a noroeste'];
+function dirTxt(b){ return DIRS[Math.round(b/45)%8]; }
+function norm(s){ return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(); }
+function fmtKm(k){ return k < 1 ? (Math.round(k*100)*10)+' m' : k.toFixed(1).replace('.',',')+' km'; }
+function fmtMin(m){ return m < 60 ? m+' min' : Math.floor(m/60)+' h '+(m%60 ? pad(m%60)+' min' : ''); }
+
+function classify(t){
+  var n = norm(t.name||''), am = t.amenity||'', hc = t.healthcare||'';
+  if (/\bcaps\b|atencao psicossocial/.test(n)) return 'CAPS';
+  if (/\bupa\b|pronto[ -]?(socorro|atendimento)|\bps\b|\bama\b|urgencia|emergencia/.test(n)) return 'UPA';
+  if (am === 'hospital' || hc === 'hospital' || /^hospital|\bhospital\b/.test(n)) return 'Hospital';
+  if (/\bubs\b|\busf\b|\besf\b|unidade basica|posto de saude|centro de saude|saude da familia|unidade de saude/.test(n)) return 'UBS';
+  return null;
+}
+function fetchJSON(url, opts, ms){
+  var c = window.AbortController ? new AbortController() : null, t = setTimeout(function(){ if (c) c.abort(); }, ms||20000);
+  opts = opts || {}; if (c) opts.signal = c.signal;
+  return fetch(url, opts).then(function(r){ clearTimeout(t); if (!r.ok) throw new Error('HTTP '+r.status); return r.json(); }, function(e){ clearTimeout(t); throw e; });
+}
+/* Correção: a consulta antiga pedia TODAS as clínicas e consultórios num raio de 8 km
+   e cortava em 500 resultados. No centro de São Paulo há milhares de consultórios,
+   então a resposta era truncada (hospitais ficavam de fora) ou estourava o tempo.
+   Agora só vêm hospitais e unidades com nome de serviço público, sem corte. */
+var OVERPASS = ['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter','https://maps.mail.ru/osm/tools/overpass/api/interpreter'];
+var NOME_SUS = 'UBS|UPA|AMA|USF|ESF|CAPS|Pronto|Posto de Sa|Unidade B[aá]sica|Centro de Sa|Sa[uú]de da Fam|Unidade de Sa|Hospital';
+function overpassQuery(o, R){
+  var ar = '(around:'+R+','+o.lat.toFixed(5)+','+o.lng.toFixed(5)+')';
+  return '[out:json][timeout:40];('+
+    'nwr["amenity"="hospital"]'+ar+';'+
+    'nwr["healthcare"="hospital"]'+ar+';'+
+    'nwr["amenity"~"^(clinic|doctors)$"]["name"~"'+NOME_SUS+'",i]'+ar+';'+
+    'nwr["healthcare"~"^(clinic|centre)$"]["name"~"'+NOME_SUS+'",i]'+ar+';'+
+    ');out center tags;';
+}
+function tryMirrors(q, i){
+  i = i || 0;
+  if (i >= OVERPASS.length) return Promise.reject(new Error('Nenhum servidor respondeu'));
+  return fetchJSON(OVERPASS[i], {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:'data='+encodeURIComponent(q)}, 30000)
+    .then(function(d){ if (!d || !d.elements) throw new Error('vazio'); return d; })
+    .catch(function(e){ lastNetErr = e; return tryMirrors(q, i+1); });
+}
+var lastNetErr = null;
+function loadOSM(o){
+  return tryMirrors(overpassQuery(o, 8000)).then(function(d){
+    var seen = {}, out = [];
+    (d.elements||[]).forEach(function(el){
+      var t = el.tags||{}, la = el.lat != null ? el.lat : (el.center && el.center.lat), ln = el.lon != null ? el.lon : (el.center && el.center.lon);
+      if (la == null || !t.name) return;
+      var tp = classify(t); if (!tp) return;
+      var k = norm(t.name)+'|'+la.toFixed(3)+'|'+ln.toFixed(3); if (seen[k]) return; seen[k] = 1;
+      var addr = [t['addr:street'], t['addr:housenumber']].filter(Boolean).join(', ') + (t['addr:suburb'] ? ' · '+t['addr:suburb'] : '');
+      out.push({n:t.name, tp:tp, lat:la, lng:ln, h:t.opening_hours||'', h24:/24\/7/.test(t.opening_hours||'') || tp === 'UPA', tel:t.phone||t['contact:phone']||'', addr:addr});
+    });
+    return out;
+  });
+}
+/* Base de referência embutida: grandes hospitais da região central de São Paulo.
+   Usada quando a consulta on-line não é possível (por exemplo, dentro do Claude).
+   As rotas usam o endereço; a distância é aproximada. */
+var REF_SP = [
+  {n:'Hospital do Servidor Público Municipal', addr:'R. Castro Alves, 60 · Aclimação', lat:-23.5715, lng:-46.6315, pub:true},
+  {n:'Santa Casa de São Paulo (pronto-socorro)', addr:'R. Dr. Cesário Mota Júnior, 112 · Vila Buarque', lat:-23.5440, lng:-46.6515, pub:true},
+  {n:'Hospital das Clínicas da FMUSP', addr:'Av. Dr. Enéas Carvalho de Aguiar, 255 · Cerqueira César', lat:-23.5573, lng:-46.6697, pub:true},
+  {n:'Hospital Municipal Infantil Menino Jesus', addr:'R. dos Ingleses, 258 · Bela Vista', lat:-23.5612, lng:-46.6465, pub:true},
+  {n:'Hospital São Paulo (Unifesp)', addr:'R. Napoleão de Barros, 715 · Vila Clementino', lat:-23.5977, lng:-46.6447, pub:true},
+  {n:'Hospital do Servidor Público Estadual (Iamspe)', addr:'R. Pedro de Toledo, 1800 · Vila Clementino', lat:-23.5951, lng:-46.6418, pub:true},
+  {n:'Hospital Municipal Dr. Cármino Caricchio', addr:'Av. Celso Garcia, 4815 · Tatuapé', lat:-23.5367, lng:-46.5765, pub:true},
+  {n:'Beneficência Portuguesa de São Paulo', addr:'R. Maestro Cardim, 769 · Bela Vista', lat:-23.5661, lng:-46.6427, pub:false},
+  {n:'Hospital Sírio-Libanês', addr:'R. Dona Adma Jafet, 91 · Bela Vista', lat:-23.5568, lng:-46.6547, pub:false},
+  {n:'Hospital Alemão Oswaldo Cruz', addr:'R. Treze de Maio, 1815 · Bela Vista', lat:-23.5703, lng:-46.6433, pub:false}
+];
+function refUnits(o){
+  if (haversine(o, {lat:-23.5505, lng:-46.6333}) > 25) return null;
+  return REF_SP.map(function(u){ return {n:u.n, tp:'Hospital', lat:u.lat, lng:u.lng, h:'Pronto-socorro 24 horas', h24:true, tel:'', addr:u.addr+(u.pub ? ' · atende pelo SUS' : ' · privado'), q:u.n+', '+u.addr.replace(' · ',', ')+', São Paulo - SP', ref:true}; });
+}
+function demoUnits(o){
+  var D = [
+    {tp:'UBS', n:'UBS Jardim Esperança', dx:.004, dy:-.006, h:'Seg a sex, 7h às 19h'}, {tp:'UBS', n:'UBS Vila Nova Aurora', dx:-.012, dy:.009, h:'Seg a sex, 7h às 17h'},
+    {tp:'UBS', n:'UBS Parque das Flores', dx:.021, dy:.006, h:'Seg a sex, 7h às 19h'}, {tp:'UPA', n:'UPA 24h Centro-Norte', dx:.018, dy:.014},
+    {tp:'UPA', n:'UPA 24h Parque Sul', dx:-.026, dy:-.02}, {tp:'Hospital', n:'Hospital Municipal Regional', dx:.034, dy:-.03, h:'Pronto-socorro 24 horas', h24:true},
+    {tp:'CAPS', n:'CAPS Adulto Vila Nova', dx:-.008, dy:-.015, h:'Seg a sex, 7h às 19h'}
+  ];
+  return D.map(function(u){ return {n:u.n+' (exemplo)', tp:u.tp, lat:o.lat+u.dy, lng:o.lng+u.dx, h:u.h||'', h24:u.h24 || u.tp === 'UPA', tel:'', addr:'', demo:true}; });
+}
+function loadFacilities(force){
+  if (!origin) return Promise.resolve(null);
+  var key = origin.lat.toFixed(3)+','+origin.lng.toFixed(3);
+  if (!force && facCache && facCache.key === key) return Promise.resolve(facCache);
+  var saved = store.get('fac2', null);
+  if (!force && saved && saved.key === key && Date.now()-saved.ts < 864e5){ facCache = saved; return Promise.resolve(facCache); }
+  return loadOSM(origin).then(function(list){
+    facCache = {key:key, ts:Date.now(), src:'osm', list:list}; store.set('fac2', facCache); return facCache;
+  }).catch(function(){
+    var ref = refUnits(origin);
+    facCache = ref ? {key:key, ts:Date.now(), src:'ref', list:ref} : {key:key, ts:Date.now(), src:'demo', list:demoUnits(origin)};
+    return facCache;
+  });
+}
+function ranked(list, types, rKm){
+  return list.map(function(f){ return Object.assign({km:haversine(origin,f), br:bearing(origin,f)}, f); })
+    .filter(function(f){ return f.km <= rKm && (!types || types.indexOf(f.tp) >= 0); })
+    .sort(function(a,b){ return a.km-b.km; });
+}
+function setOrigin(o, msg){
+  origin = o; store.set('origin', origin); facCache = null;
+  $('#locTxt').textContent = msg || ''; renderOrigin(); renderUBS();
+}
+function renderOrigin(){
+  $('#originTxt').innerHTML = '<svg><use href="#i-pin"/></svg><span>'+(origin ? esc(origin.label) : 'Localização ainda não informada')+'</span>';
+  $('#bairroSel').value = origin && origin.reg ? origin.reg : '';
+}
+$('#bairroSel').innerHTML = '<option value="">Selecione a região…</option>' + REGIOES.map(function(r,i){ return '<option value="'+i+'">'+r.n+'</option>'; }).join('');
+$('#bairroSel').addEventListener('change', function(){
+  if (this.value === '') return; var r = REGIOES[+this.value];
+  setOrigin({lat:r.lat, lng:r.lng, label:'Região: '+r.n+' (ponto aproximado)', reg:this.value}, 'As distâncias partem do centro aproximado da região escolhida.');
+});
+$('#locBtn').addEventListener('click', function(){
+  if (!navigator.geolocation){ $('#locTxt').textContent = 'Este aparelho não oferece localização. Escolha a região ou digite um endereço.'; return; }
+  $('#locTxt').innerHTML = '<span class="spinner"></span>Buscando sua localização...';
+  navigator.geolocation.getCurrentPosition(function(p){
+    setOrigin({lat:p.coords.latitude, lng:p.coords.longitude, label:'Minha localização (GPS, precisão de '+Math.round(p.coords.accuracy)+' m)'}, '');
+    toast('Localização encontrada');
+  }, function(err){
+    $('#locTxt').textContent = err && err.code === 1 ? (window.top !== window.self ? 'O GPS foi bloqueado porque o app está aberto dentro de outra página (como o Claude). Escolha a região abaixo ou abra o arquivo baixado no navegador.' : 'A permissão de localização foi negada. Libere nas configurações do navegador ou escolha a região abaixo.') : 'Não foi possível obter a localização agora. Escolha a região ou digite um endereço.';
+  }, {enableHighAccuracy:true, timeout:15000, maximumAge:60000});
+});
+function geocode(){
+  var q = $('#addrIn').value.trim(); if (q.length < 4){ $('#locTxt').textContent = 'Digite um endereço mais completo, com rua e cidade.'; return; }
+  $('#locTxt').innerHTML = '<span class="spinner"></span>Procurando o endereço...';
+  fetchJSON('https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=br&accept-language=pt-BR&q='+encodeURIComponent(q), {}, 15000).then(function(r){
+    if (!r || !r.length){ $('#locTxt').textContent = 'Endereço não encontrado. Confira a grafia ou inclua o nome da cidade.'; return; }
+    setOrigin({lat:+r[0].lat, lng:+r[0].lon, label:r[0].display_name.split(',').slice(0,3).join(',')}, '');
+  }).catch(function(){ $('#locTxt').textContent = 'A busca por endereço precisa de internet e não funciona dentro do Claude. Use o GPS ou escolha a região.'; });
+}
+$('#addrBtn').addEventListener('click', geocode);
+$('#addrIn').addEventListener('keydown', function(e){ if (e.key === 'Enter'){ e.preventDefault(); geocode(); } });
+$$('#fType button').forEach(function(b){ b.addEventListener('click', function(){ fType = b.dataset.v; $$('#fType button').forEach(function(x){ x.setAttribute('aria-pressed', x === b); }); renderUBS(); }); });
+$$('#fRad button').forEach(function(b){ b.addEventListener('click', function(){ fRad = +b.dataset.v; $$('#fRad button').forEach(function(x){ x.setAttribute('aria-pressed', x === b); }); renderUBS(); }); });
+
+function mapsLink(u, mode){ return 'https://www.google.com/maps/dir/?api=1&origin='+origin.lat.toFixed(6)+','+origin.lng.toFixed(6)+'&destination='+(u.q ? encodeURIComponent(u.q) : u.lat.toFixed(6)+','+u.lng.toFixed(6))+'&travelmode='+mode; }
+function unitCard(u, i, first){
+  var walk = Math.max(1, Math.round(u.km*1.3/4.5*60)), car = Math.max(2, Math.round(u.km*1.3/25*60)+3), T = TYPES[u.tp];
+  return '<div class="unit'+(first ? ' first' : '')+'" id="unit-'+i+'"><div class="unit-head"><span class="num" style="background:var('+T.c+')">'+(i+1)+'</span><div style="min-width:0"><span class="tp">'+T.lbl+(u.h24 ? ' · 24 horas' : '')+(first ? ' · mais próxima' : '')+'</span><h3>'+esc(u.n)+'</h3></div></div>'+
+    '<div class="dist"><b>'+(u.ref ? '≈ ' : '')+fmtKm(u.km)+'</b> '+dirTxt(u.br)+'<br><span class="note">A pé cerca de '+fmtMin(walk)+' · de carro cerca de '+fmtMin(car)+'</span></div>'+
+    (u.addr ? '<div class="meta">'+esc(u.addr)+'</div>' : '')+(u.h && !/24\/7/.test(u.h) ? '<div class="meta">Horário: '+esc(u.h)+'</div>' : '')+
+    '<div class="row" style="margin-top:10px"><a class="btn small" target="_blank" rel="noopener" href="'+mapsLink(u,'walking')+'"><svg><use href="#i-walk"/></svg>A pé</a>'+
+    '<a class="btn small ghost" target="_blank" rel="noopener" href="'+mapsLink(u,'transit')+'"><svg><use href="#i-bus"/></svg>Ônibus</a>'+
+    '<a class="btn small ghost" target="_blank" rel="noopener" href="'+mapsLink(u,'driving')+'">Carro</a>'+
+    (u.tel ? '<a class="btn small ghost" href="tel:'+esc(u.tel.replace(/[^\d+]/g,''))+'"><svg><use href="#i-phone"/></svg>Ligar</a>' : '')+'</div></div>';
+}
+function radar(list, rKm){
+  var c = 170, rm = 145, s = '<svg class="radar" viewBox="0 0 340 340" role="img" aria-label="Mapa de proximidade: você no centro e as unidades numeradas ao redor, até '+rKm+' km">';
+  s += '<line class="axis" x1="'+c+'" y1="'+(c-rm)+'" x2="'+c+'" y2="'+(c+rm)+'"/><line class="axis" x1="'+(c-rm)+'" y1="'+c+'" x2="'+(c+rm)+'" y2="'+c+'"/>';
+  s += '<circle class="ring" cx="'+c+'" cy="'+c+'" r="'+(rm/2)+'"/><circle class="ring" cx="'+c+'" cy="'+c+'" r="'+rm+'"/>';
+  s += '<text class="rl" x="'+(c+4)+'" y="'+(c-rm/2-4)+'">'+fmtKm(rKm/2)+'</text><text class="rl" x="'+(c+4)+'" y="'+(c-rm-4)+'">'+fmtKm(rKm)+'</text>';
+  s += '<text class="rn" x="'+c+'" y="14" text-anchor="middle">N</text><text class="rn" x="'+c+'" y="336" text-anchor="middle">S</text><text class="rn" x="6" y="'+(c+5)+'">O</text><text class="rn" x="326" y="'+(c+5)+'">L</text>';
+  for (var i = list.length-1; i >= 0; i--){
+    var u = list[i], d = Math.min(u.km/rKm,1)*rm, a = toRad(u.br), x = c + d*Math.sin(a), y = c - d*Math.cos(a);
+    s += '<g class="rp" data-goto="'+i+'" tabindex="0" role="button" aria-label="'+(i+1)+': '+esc(u.n)+', '+fmtKm(u.km)+'"><circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="12" fill="'+css(TYPES[u.tp].c)+'"/><text x="'+x.toFixed(1)+'" y="'+(y+4).toFixed(1)+'" text-anchor="middle">'+(i+1)+'</text></g>';
+  }
+  s += '<circle class="halo" cx="'+c+'" cy="'+c+'" r="20"/><circle class="me" cx="'+c+'" cy="'+c+'" r="9"/>';
+  return s+'</svg><p class="note" style="text-align:center;margin:6px 0 0">Você está no centro. Toque num número para ver a unidade.</p>';
+}
+function srcNote(fc){
+  return fc.src === 'osm'
+    ? '<div class="src osm"><b>Unidades reais do OpenStreetMap</b>, mapeadas por voluntários. Horários e telefones podem estar desatualizados: confirme antes de sair.</div>'
+    : fc.src === 'ref'
+    ? '<div class="src demo"><b>Hospitais reais da base de referência</b> (região central de São Paulo, distâncias aproximadas). A consulta on-line ao mapa não foi possível, por isso UBS e UPAs não aparecem: use o Busca Saúde da Prefeitura, abaixo. Para a lista completa, abra o arquivo baixado com a internet ligada. <button class="btn small ghost" type="button" data-retry style="margin-top:8px">Tentar de novo</button></div>'
+    : '<div class="src demo"><b>Mostrando unidades de exemplo.</b> Não foi possível consultar a base de unidades reais. Dentro do Claude a página não pode acessar serviços externos; baixe o arquivo e abra no navegador do celular para a busca real. <button class="btn small ghost" type="button" data-retry style="margin-top:8px">Tentar de novo</button></div>';
+}
+function renderUBS(){
+  renderOrigin();
+  var out = $('#finderOut');
+  if (!origin){ out.innerHTML = '<div class="card"><p class="empty" style="margin:0">Informe sua localização acima para ver as unidades mais próximas.</p></div>'; return; }
+  var tok = ++finderTok;
+  if (!facCache) out.innerHTML = '<div class="card"><span class="spinner"></span>Buscando unidades de saúde perto de você...</div>';
+  loadFacilities().then(function(fc){
+    if (tok !== finderTok || !fc) return;
+    var types = fType === 'todos' ? null : fType === 'UPA' ? ['UPA'] : [fType];
+    var all = ranked(fc.list, types, fRad), list = all.slice(0,15), cnt = {};
+    ranked(fc.list, null, fRad).forEach(function(u){ cnt[u.tp] = (cnt[u.tp]||0)+1; });
+    var chips = Object.keys(TYPES).filter(function(k){ return cnt[k]; }).map(function(k){ return '<span class="chip"><i style="background:var('+TYPES[k].c+')"></i>'+cnt[k]+' '+TYPES[k].lbl+'</span>'; }).join('');
+    out.innerHTML = srcNote(fc) +
+      (list.length ? '<div class="card">'+'<h3>'+all.length+' unidade(s) em até '+fRad+' km</h3><div class="chips">'+chips+'</div>'+radar(list, fRad)+'</div>'+list.map(function(u,i){ return unitCard(u,i,i===0); }).join('') + (all.length > 15 ? '<p class="note">Mostrando as 15 mais próximas.</p>' : '')
+        : '<div class="card"><p style="margin:0">Nenhuma unidade deste tipo em até '+fRad+' km. Aumente a distância ou mude o filtro.</p></div>');
+  });
+}
+$('#finderOut').addEventListener('click', function(e){
+  if (e.target.closest('[data-retry]')){ loadFacilities(true).then(function(){ renderUBS(); }); return; }
+  var g = e.target.closest('[data-goto]'); if (g){ var el = $('#unit-'+g.dataset.goto); if (el){ el.scrollIntoView({behavior:'smooth', block:'center'}); el.style.outline = '4px solid var(--pri)'; setTimeout(function(){ el.style.outline = ''; }, 1600); } }
+});
+$('#finderOut').addEventListener('keydown', function(e){ if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('[data-goto]')){ e.preventDefault(); e.target.closest('[data-goto]').dispatchEvent(new MouseEvent('click', {bubbles:true})); } });
+
+/* unidades para a triagem, ponderadas pela gravidade */
+function fillNearest(el, types, n, title){
+  if (!origin){ el.innerHTML = '<a class="btn ghost block" href="#ubs" style="margin-top:8px"><svg><use href="#i-pin"/></svg>Informe sua localização para ver a unidade mais próxima</a>'; return; }
+  el.innerHTML = '<p><span class="spinner"></span>Procurando a unidade mais próxima...</p>';
+  loadFacilities().then(function(fc){
+    var l = ranked(fc.list, types, 30).slice(0,n);
+    el.innerHTML = '<h3 style="margin-top:6px">'+title+'</h3>'+(fc.src === 'demo' ? '<p class="note">Unidades de exemplo: a busca real funciona no arquivo baixado.</p>' : fc.src === 'ref' ? '<p class="note">Hospitais da base de referência; distâncias aproximadas.</p>' : '')+
+      (l.length ? l.map(function(u,i){ return unitCard(u,i,i===0); }).join('') : '<p class="empty">Nenhuma unidade deste tipo encontrada perto. Use o Google Maps.</p>');
+  });
+}
+
+/* ========== TRIAGEM ========== */
+var TRI = [
+  {k:'peito', g:3, t:'Dor ou aperto forte no peito'},
+  {k:'ar', g:3, t:'Falta de ar forte, mesmo parado'},
+  {k:'avc', g:3, t:'Fraqueza ou dormência de um lado, boca torta ou fala enrolada'},
+  {k:'desmaio', g:3, t:'Desmaio, confusão ou muita sonolência'},
+  {k:'sangue', g:3, t:'Sangramento que não para ou vômito/tosse com muito sangue'},
+  {k:'pa', g:2, t:'Pressão 180 por 110 ou mais'},
+  {k:'gli', g:2, t:'Glicemia abaixo de 70 que não sobe, ou acima de 300'},
+  {k:'febre', g:2, t:'Febre acima de 38 °C há mais de 2 dias'},
+  {k:'vomito', g:2, t:'Vômito ou diarreia sem conseguir beber líquidos'}
+];
+var triAns = {};
+function renderTri(){
+  var lastPA = pa[pa.length-1], lastG = gli[gli.length-1], recent = function(r){ return r && Date.now()-r.ts < 6*36e5; };
+  if (recent(lastPA) && paClass(lastPA.s,lastPA.d).crisis && triAns.pa === undefined) triAns.pa = true;
+  if (recent(lastG) && (lastG.v < 70 || lastG.v > 300) && triAns.gli === undefined) triAns.gli = true;
+  $('#triQs').innerHTML = TRI.map(function(q){ var a = triAns[q.k];
+    return '<div class="q"><span>'+q.t+'</span><div class="yn" role="group" aria-label="'+q.t+'"><button type="button" class="y" data-q="'+q.k+'" data-a="1" aria-pressed="'+(a === true)+'">Sim</button><button type="button" class="n" data-q="'+q.k+'" data-a="0" aria-pressed="'+(a === false)+'">Não</button></div></div>'; }).join('');
+}
+$('#triQs').addEventListener('click',function(e){ var b = e.target.closest('[data-q]'); if (!b) return; triAns[b.dataset.q] = b.dataset.a === '1'; renderTri(); $('#triResult').innerHTML = ''; });
+$('#triBtn').addEventListener('click',function(){
+  var max = 0; TRI.forEach(function(q){ if (triAns[q.k]) max = Math.max(max, q.g); });
+  var h, types, n, title;
+  if (max === 3){
+    raiseAlert('Triagem de emergência com sinais graves em '+fmtDT(Date.now())+'.');
+    h = '<div class="result red" role="alert"><span class="badge red">Emergência</span><h3 style="margin:10px 0 6px">Ligue para o SAMU agora</h3><p>Não vá sozinho(a) dirigindo. Se possível, peça para alguém ficar com você.</p><a class="call192" href="tel:192"><svg><use href="#i-phone"/></svg>Ligar 192</a>'+alertBlock('Saúde+ Fácil: estou com sinais de emergência agora ('+fmtDT(Date.now())+'). Liguei/vou ligar para o SAMU 192.')+'</div>';
+    types = ['Hospital','UPA']; n = 3; title = 'Pronto-socorro mais próximo (hospital ou UPA)';
+  } else if (max === 2){
+    h = '<div class="result yellow" role="status"><span class="badge yellow">Atendimento hoje</span><h3 style="margin:10px 0 6px">Procure atendimento ainda hoje</h3><p style="margin:0">Vá à UPA mais próxima. Se a sua UBS estiver aberta, ela também pode acolher você. Se piorar, ligue 192.</p></div>';
+    types = ['UPA','Hospital','UBS']; n = 3; title = 'Unidades mais próximas para atendimento hoje';
+  } else {
+    h = '<div class="result green" role="status"><span class="badge green">Sem sinais de emergência</span><h3 style="margin:10px 0 6px">Procure sua UBS</h3><p style="margin:0">Agende uma consulta ou vá ao acolhimento da sua UBS. Se aparecer algum dos sinais da lista, refaça a triagem ou ligue 192.</p></div>';
+    types = ['UBS']; n = 2; title = 'UBS mais próximas de você';
+  }
+  $('#triResult').innerHTML = h+'<div id="triUnits"></div>';
+  fillNearest($('#triUnits'), types, n, title);
+  $('#triResult').scrollIntoView({behavior:'smooth', block:'start'});
+});
+
+/* ========== CUIDADOR ========== */
+$('#cuiForm').addEventListener('submit',function(e){
+  e.preventDefault(); var n = $('#cuiNome').value.trim(), t = $('#cuiTel').value.replace(/\D/g,'');
+  if (!n){ $('#cuiErr').textContent = 'Digite o nome do cuidador.'; return; }
+  if (t.length < 10 || t.length > 13){ $('#cuiErr').textContent = 'Digite o celular com DDD, por exemplo 11912345678.'; return; }
+  $('#cuiErr').textContent = ''; cui = {nome:n, tel:t}; store.set('cui',cui); this.reset(); renderCui(); toast('Cuidador salvo');
+});
+function renderCui(){
+  $('#cuiCard').innerHTML = cui ? '<div class="card" style="border:2px solid var(--c-cui)"><h3>'+esc(cui.nome)+'</h3><p style="margin-bottom:12px">Celular: '+esc(cui.tel)+'</p><div class="row"><a class="btn" style="background:var(--c-cui);color:#fff" target="_blank" rel="noopener" href="'+waLink('Olá! Cadastrei você como meu cuidador no app Saúde+ Fácil. Você poderá receber avisos sobre minha saúde.')+'"><svg><use href="#i-chat"/></svg>Avisar que cadastrei</a><a class="btn ghost" href="tel:'+esc(cui.tel)+'"><svg><use href="#i-phone"/></svg>Ligar</a><button class="btn ghost" type="button" id="cuiDel"><svg><use href="#i-trash"/></svg>Remover</button></div></div>' : '';
+  if (cui) $('#cuiDel').onclick = function(){ if (!confirm('Remover o cuidador?')) return; cui = null; store.set('cui',cui); renderCui(); };
+  $('#alertList').innerHTML = alerts.length ? alerts.map(function(a){ var l = waLink('Saúde+ Fácil: '+a.msg+' Por favor, entre em contato.');
+    return '<li><span class="dot red"></span><div class="main"><b>'+esc(a.msg)+'</b><small>'+fmtDT(a.ts)+'</small></div>'+(l ? '<a class="icon-btn" target="_blank" rel="noopener" href="'+l+'" aria-label="Enviar este aviso pelo WhatsApp"><svg><use href="#i-chat"/></svg></a>' : '')+'</li>'; }).join('') : '<li class="empty">Nenhum aviso. Medidas no vermelho aparecem aqui.</li>';
+}
+
+/* ========== INÍCIO ========== */
+function renderHome(){
+  var h = new Date().getHours(); $('#hello').textContent = (h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite')+'! Como você está hoje?';
+  var lp = pa[pa.length-1], lg = gli[gli.length-1], ds = doseList(), done = ds.filter(function(d){ return d.m.taken[d.k]; }).length;
+  var cp = lp ? paClass(lp.s,lp.d) : null, cg = lg ? gliClass(lg.v,lg.m) : null;
+  $('#stPA').style.background = cp ? colorOf(cp.c) : 'transparent'; $('#stGLI').style.background = cg ? colorOf(cg.c) : 'transparent';
+  $('#medTileTxt').textContent = ds.length ? done+' de '+ds.length+' doses hoje' : 'Lembretes do dia';
+  var next = ds.filter(function(d){ return !d.m.taken[d.k]; })[0];
+  $('#todayBox').innerHTML =
+    '<a class="today-row" href="#pressao" style="text-decoration:none;color:inherit"><span class="dot '+(cp ? cp.c : 'none')+'"></span><div class="k"><b>Pressão</b><small>'+(lp ? lp.s+'/'+lp.d+' · '+cp.t+' · '+fmtDT(lp.ts) : 'Sem medidas ainda')+'</small></div></a>'+
+    '<a class="today-row" href="#glicemia" style="text-decoration:none;color:inherit"><span class="dot '+(cg ? cg.c : 'none')+'"></span><div class="k"><b>Glicemia</b><small>'+(lg ? lg.v+' mg/dL '+MOM[lg.m]+' · '+cg.t : 'Sem leituras ainda')+'</small></div></a>'+
+    '<a class="today-row" href="#remedios" style="text-decoration:none;color:inherit"><span class="dot '+(ds.length && done === ds.length ? 'green' : ds.length ? 'yellow' : 'none')+'"></span><div class="k"><b>Remédios</b><small>'+(ds.length ? (next ? 'Próximo: '+esc(next.m.nome)+' às '+next.h : 'Todos tomados hoje') : 'Nenhum cadastrado')+'</small></div></a>'+
+    '<a class="today-row" href="#ubs" style="text-decoration:none;color:inherit"><span class="dot '+(origin ? 'green' : 'none')+'"></span><div class="k"><b>UBS mais próxima</b><small id="homeUbs">'+(origin ? 'Calculando...' : 'Informe sua localização')+'</small></div></a>';
+  if (origin) loadFacilities().then(function(fc){ var u = fc && ranked(fc.list, ['UBS'], 30)[0]; var el = $('#homeUbs'); if (el) el.textContent = u ? u.n+' · '+fmtKm(u.km)+' '+dirTxt(u.br) : 'Nenhuma UBS encontrada perto'; });
+}
+
+/* ========== exemplo / apagar ========== */
+$('#demoBtn').addEventListener('click',function(){
+  if (!confirm('Substituir os dados atuais por dados de exemplo?')) return;
+  var now = Date.now(), D = 864e5; pa = []; gli = [];
+  var paSeed = [[138,86,[]],[152,94,['sal']],[134,84,[]],[166,100,['esqueceu','sal']],[128,82,[]],[146,92,['estresse']],[132,84,[]],[158,96,['sal']],[130,80,[]],[136,86,[]]];
+  paSeed.forEach(function(r,i){ pa.push({ts:now-(9-i)*D-3*36e5, s:r[0], d:r[1], p:68+i%5*3, f:r[2]}); });
+  var gSeed = [[112,'jejum',[]],[196,'pos',['doce']],[124,'jejum',[]],[168,'pos',[]],[98,'jejum',['jejumlongo']],[214,'pos',['doce','esqueceu']],[118,'jejum',[]],[156,'pos',[]]];
+  gSeed.forEach(function(r,i){ gli.push({ts:now-(7-i)*D-5*36e5, v:r[0], m:r[1], med:'oral', ins:null, f:r[2]}); });
+  meds = [{id:1, nome:'Losartana 50 mg', hs:['08:00','20:00'], taken:{}},{id:2, nome:'Metformina 850 mg', hs:['12:30'], taken:{}}];
+  meds[0].taken[isoDay()+'|08:00'] = '08:10';
+  tb = {mode:'tratamento', inicio:dayAdd(isoDay(),-45), doses:{}, sint:[]}; for (var i=1;i<=6;i++) if (i !== 3) tb.doses[dayAdd(isoDay(),-i)] = i % 2 ? 'sup' : 'casa';
+  han = {spots:[{x:62,y:150,side:'frente',reg:'Braço direito',sens:['calor','tato'],d:dayAdd(isoDay(),-20)},{x:120,y:120,side:'costas',reg:'Costas (alto)',sens:['calor'],d:dayAdd(isoDay(),-20)}], tipo:6, doses:[dayAdd(isoDay(),-60),dayAdd(isoDay(),-31),dayAdd(isoDay(),-3)], ct:'3', ce:'1', end:false};
+  cui = {nome:'Ana (filha)', tel:'11912345678'}; alerts = [{ts:now-6*D, msg:'Pressão 166/100 (alta).'}];
+  saveAll(); toast('Dados de exemplo carregados'); location.hash = 'inicio';
+});
+$('#clearBtn').addEventListener('click',function(){
+  if (!confirm('Apagar todos os registros deste aparelho? Essa ação não pode ser desfeita.')) return;
+  pa = []; gli = []; meds = []; cui = null; alerts = []; tb = {mode:'rastreio', inicio:'', doses:{}, sint:[]}; han = {spots:[], tipo:6, doses:[], ct:'', ce:'', end:false};
+  saveAll(); toast('Dados apagados');
+});
+
+route();
+})();
+</script>
+</body>
+</html>
